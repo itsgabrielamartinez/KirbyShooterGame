@@ -28,7 +28,7 @@ void ofApp::setup(){
     gameOver = new GameOverState();
     
     battle->displayBossWarning = false; // Setting the boss warning to false at the start to avoid a visual bug.
-
+    
     currentState = intro; // Setting the starting state
     SoundManager::playSong("intro", false);
     
@@ -49,6 +49,8 @@ void ofApp::update(){
         
         else if(currentState->getNextState() == "BattleState"){
             SoundManager::playSong("battle", true);
+            EnemyManager::cleanUp(); //elimina los enemies para que no aparezcan cuando el jugador respawns
+            battle= new ShipBattle(); //creates a new player each time it enters the battle
             currentState = battle;
         }
 
