@@ -83,5 +83,6 @@ void GameOverState::reset(){
     highScoreAchieved = false;
     setFinished(false);
     setNextState("");
+    
 }
 

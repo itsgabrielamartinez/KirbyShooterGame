@@ -22,9 +22,9 @@ class GameOverState : public State{
         int currScore = 0;
         int HighScore = 0;
         bool highScoreAchieved = false;
+        
 
-
-
+        
         //Added logic for highscore
 
         void pullHighScore(){

@@ -36,5 +36,5 @@ class ofApp : public ofBaseApp{
 		ShipBattle *battle;
 		GameOverState *gameOver;
 
-
+		
 };

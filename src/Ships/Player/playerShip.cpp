@@ -43,7 +43,7 @@ void Player::draw() {
 void Player::update() {
     processPressedKeys();  // Process the pressed keys and calculate orientation change
 
-    velocity.limit(maxSpeed); // Limit the velocity to the maximum speed
+    velocity.limit(maxSpeed); // Limit the velocity to the maximum speed. Limit es ya una funcion de open frameworks
             
     pos += velocity; // Update position based on velocity
     this->hitBox.box.setPosition(pos.x - 15, pos.y - 15);

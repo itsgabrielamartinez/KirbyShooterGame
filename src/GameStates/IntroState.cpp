@@ -8,7 +8,7 @@ IntroState::IntroState(){
     Button* PlayButton2 = new Button(ofGetWidth()/2 - 100, ofGetHeight()/2 + 100, 200, 50, "", "Hey There!");
 
     buttons.push_back(PlayButton);
-    buttons.push_back(PlayButton2);
+    buttons.push_back(PlayButton2); 
 }
 
 void IntroState::update() {
@@ -19,7 +19,7 @@ void IntroState::update() {
     }
 
    for(Button* button : buttons) {
-        button->update();
+        button->update(); //it's like ticking it, making it unpressed when you press it.
     }
 
 }
