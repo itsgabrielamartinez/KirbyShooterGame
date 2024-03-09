@@ -93,6 +93,7 @@ void Player::processPressedKeys() {
     if(keyMap['s']) movement('s');
     if(keyMap['d']) movement('d');
     if(keyMap['a']) movement('a');
+    if(keyMap[OF_KEY_SHIFT]) movement(OF_KEY_SHIFT);
 
     if(keyMap[' ']) shoot();
 
@@ -106,10 +107,16 @@ void Player::processPressedKeys() {
 void Player::removePressedKey(int key) {
     key = tolower(key);
     keyMap[key] = false;
+    if (key == OF_KEY_SHIFT){
+        maxSpeed = 5; //When shift is unpressed, return to normal speed
+    }
 }
 
 void Player::movement(char keyPressed) {
     ofVec2f acceleration;
+    if (keyPressed == OF_KEY_SHIFT){
+        maxSpeed = 10; // Es el doble del maxSpeed que es 5. 
+    }
 
     if (keyPressed == 'w') {
         // Apply acceleration in the direction of the ship's orientation
