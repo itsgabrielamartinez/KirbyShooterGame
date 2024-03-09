@@ -44,13 +44,13 @@ void ofApp::update(){
     if(currentState->hasFinished()){
         if(currentState->getNextState() == "IntroState") {
             SoundManager::playSong("intro", true);
+            EnemyManager::cleanUp(); //elimina los enemies para que no aparezcan cuando el jugador respawns
+            battle= new ShipBattle(); //creates a new player each time it enters the battle
             currentState = intro;    
         }
         
         else if(currentState->getNextState() == "BattleState"){
             SoundManager::playSong("battle", true);
-            EnemyManager::cleanUp(); //elimina los enemies para que no aparezcan cuando el jugador respawns
-            battle= new ShipBattle(); //creates a new player each time it enters the battle
             currentState = battle;
         }
 
