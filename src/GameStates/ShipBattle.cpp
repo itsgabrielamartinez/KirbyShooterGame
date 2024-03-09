@@ -49,19 +49,25 @@ void ShipBattle::update() {
 
     // State switching logic for when the player dies
     if (this->player->health <= 0) {
-        
-        this->setNextState("GameOverState");
-        SoundManager::stopSong("battle");
-        if(EnemyManager::getSpawningBossType() != ""){
-            SoundManager::stopSong(EnemyManager::getSpawningBossType());
+        lives_count +=1;
+        if (lives_count != 2){          //If player had two lives
+            this->player->health = 100; 
         }
-            // Write the current score to a file
-            ofstream scoreFile("currentScore.txt");
-            if (scoreFile.is_open()) {
-                scoreFile << playerScore;
-                scoreFile.close();
+
+        if (lives_count == 2){          //If player ran out of lives
+            this->setNextState("GameOverState");
+            SoundManager::stopSong("battle");
+            if(EnemyManager::getSpawningBossType() != ""){
+                SoundManager::stopSong(EnemyManager::getSpawningBossType());
             }
-            this->setFinished(true);
+                // Write the current score to a file
+                ofstream scoreFile("currentScore.txt");
+                if (scoreFile.is_open()) {
+                    scoreFile << playerScore;
+                    scoreFile.close();
+                }
+                this->setFinished(true);
+        }
     }
 }
 
