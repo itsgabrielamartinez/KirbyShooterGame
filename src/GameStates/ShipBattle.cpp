@@ -49,12 +49,12 @@ void ShipBattle::update() {
 
     // State switching logic for when the player dies
     if (this->player->health <= 0) {
-        lives_count +=1;
-        if (lives_count != 2){          //If player had two lives
+        lives_count -=1;
+        if (lives_count > 0){          //If player has lives
             this->player->health = 100; 
         }
 
-        if (lives_count == 2){          //If player ran out of lives
+        if (lives_count == 0){          //If player ran out of lives
             this->setNextState("GameOverState");
             SoundManager::stopSong("battle");
             if(EnemyManager::getSpawningBossType() != ""){
@@ -79,6 +79,7 @@ void ShipBattle::draw() {
     // Draw the score
     ofSetColor(ofColor::white);
     font.drawString("SCORE " + to_string(playerScore), ofGetWidth() / 2 - 50, 50);
+    indicatorFont.drawString("LIVES: " + to_string(lives_count), ofGetWidth() / 2 - 20, 80);
 
     // Draw enemies and player
     EnemyManager::drawEnemies();

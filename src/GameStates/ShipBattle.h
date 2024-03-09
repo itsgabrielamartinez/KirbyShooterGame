@@ -36,7 +36,7 @@ public:
     // Public members accessible outside the class
     Player* player;                   // Pointer to the player's ship
     bool displayBossWarning;          // Flag to display boss warning
-    int lives_count = 0;            // Counts how many times the player had health bar refilled
+    int lives_count = 2;            // Counts how many lives the player has
 
     // Constructor and Destructor
     ShipBattle();                     // Constructor declaration
