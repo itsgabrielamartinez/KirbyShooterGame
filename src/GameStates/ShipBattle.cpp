@@ -122,6 +122,11 @@ void ShipBattle::keyPressed(int key) {
     }
     if(key == 'o')  player->health = 100;
     if(key == 'p')  playerScore += 10000; 
+
+    if(key == OF_KEY_BACKSPACE){ // Sends tou back to menu 
+        this->setNextState("IntroState");
+        this->setFinished(true);
+    }
 }
 
 void ShipBattle::keyReleased(int key) {
