@@ -6,13 +6,21 @@ GameOverState::GameOverState(){
     textFont.load("Fonts/Orbitron.ttf", 30);
 
     Button* PlayButton = new Button(ofGetWidth()/2 - 100, ofGetHeight() * 3/4, 200, 50, "", "Play Again");
+    Button* ReturnButton = new Button(ofGetWidth()/2 - 100, ofGetHeight() * 5/6, 200, 50, "", "Menu");
 
     buttons.push_back(PlayButton);
+    buttons.push_back(ReturnButton);
  
 }
 
 void GameOverState::update() {
     if(buttons[0]->wasPressed()){           // This is the "Play" button
+        SoundManager::stopSong("intro");
+        this->setNextState("BattleState");
+        this->setFinished(true);
+    }
+
+    if(buttons[1]->wasPressed()) {
         SoundManager::stopSong("intro");
         this->setNextState("IntroState");
         this->setFinished(true);

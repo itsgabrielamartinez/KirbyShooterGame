@@ -7,7 +7,7 @@ Player::Player(int Xposition, int Yposition){
     pos.y = Yposition;
     health = 100;
     velocity.set(0, 0);
-    this->shipSprite.load("ShipModels/shipModel2.png");
+    this->shipSprite.load("ShipModels/KirbyShip.png");
 
     this->shipOrientation = 0;
     accelerationAmount = 5.0; // Adjust the value as needed
@@ -58,9 +58,10 @@ void Player::shoot() {
     // Calculate the current time
     float currentTime = ofGetElapsedTimef();
 
+
     // Check if enough time has passed since the last shot
         if (currentTime - lastShotTime >= shotCooldown) {
-
+                isEnemy = false;
                 Projectiles p = Projectiles(ofPoint(this->pos.x, this->pos.y), this->shipOrientation);
                 p.setColors(ofColor::azure, ofColor::blueViolet);
                 this->bullets.push_back(p);

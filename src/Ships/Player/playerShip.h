@@ -39,6 +39,7 @@ class Player{
         ofPoint pos;                        // Position of the player
         HitBox hitBox;                      // Hitbox for the player
         bool showHitbox = false;
+        bool isEnemy = false;
 
     // === Constructors ===
         Player();                                      // Default Constructor

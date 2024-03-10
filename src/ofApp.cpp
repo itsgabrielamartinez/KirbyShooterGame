@@ -51,6 +51,8 @@ void ofApp::update(){
         
         else if(currentState->getNextState() == "BattleState"){
             SoundManager::playSong("battle", true);
+            EnemyManager::cleanUp();
+            battle= new ShipBattle();
             currentState = battle;
         }
 

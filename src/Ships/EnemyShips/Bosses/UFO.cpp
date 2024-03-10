@@ -55,6 +55,7 @@ void UFO::update(const ofPoint& playerPos) {
     if(enemyBullets.size() > 0) {
         // Update bullets
         for (Projectiles& bullet : enemyBullets) {
+            isEnemy = true;
             bullet.update();
         }
     }
@@ -87,7 +88,6 @@ void UFO::draw() {
 
 void UFO::shoot() {
     const int numBullets = 5;
-
     auto vectorToLeftEdge = ofVec2f(leftTriangleEdge.x - shootingPoint.x, leftTriangleEdge.y - shootingPoint.y);
     auto vectorToRightEdge = ofVec2f(rightTriangleEdge.x - shootingPoint.x, rightTriangleEdge.y - shootingPoint.y);
     float angleToLeft = atan2(vectorToLeftEdge.y, vectorToLeftEdge.x);
@@ -101,6 +101,7 @@ void UFO::shoot() {
         float angle = (angleToLeft * (180.0 / PI)) + angleStep * i; // Calculate each bullet's angle within the spread
 
         // Bullet creation code remains the same
+        isEnemy = true;
         Projectiles bullet(ofPoint(shootingPoint.x, shootingPoint.y), angle);
         bullet.setColors(ofColor::red, ofColor::orange); // Set desired colors
         enemyBullets.push_back(bullet);

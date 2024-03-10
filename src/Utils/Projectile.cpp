@@ -8,6 +8,8 @@ Projectiles::Projectiles(ofPoint p, float angle) {
     speed = 10;
     damage = 10;
     markedForDeletion = false;
+
+    img.load("Other/Star.png");
 }
 
 Projectiles::Projectiles(ofPoint p, float angle, int dmg) {
@@ -18,6 +20,9 @@ Projectiles::Projectiles(ofPoint p, float angle, int dmg) {
     speed = 10;
     damage = dmg;
     markedForDeletion = false;
+
+    img.load("Other/Star.png");
+
 }
 
 
@@ -29,19 +34,26 @@ void Projectiles::update() {
     position.x += vx;
     position.y += vy;
 
+    if(!isEnemy){img.draw(-img.getWidth() / 2, -img.getHeight() / 2);}
+
 }
 
 void Projectiles::draw(){
     ofPushMatrix();
     ofTranslate(position);
     ofRotateDeg(angle + 90); // Rotate the projectile based on its angle + 90 degrees to rotate in the appropriate orientation
-
-    // Draw the two ellipses with distinct colors
+    
+    if(isEnemy)
+    {
+        img.draw(-img.getWidth() / 2, -img.getHeight() / 2);
+    } else {
+        // Draw the two ellipses with distinct colors
         ofSetColor(color1); //This color is for the tail of the projectile
         ofDrawEllipse(0, 0, width, height);
         ofSetColor(color2); //This color is the main color of the projectile
         ofDrawEllipse(0, -height / 2, width, height);
         ofSetColor(ofColor::white);
+    }
         
     ofPopMatrix();
 

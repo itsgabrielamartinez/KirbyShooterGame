@@ -43,6 +43,7 @@ void EnemyCruiser::draw() {
 
 void EnemyCruiser::shoot() {
     // Create a new projectile and add it to the list of bullets
+        isEnemy = true;
         Projectiles p = Projectiles(pos, shipOrientation + 90);
         p.setColors(ofColor::red, ofColor::orange);
         enemyBullets.push_back(p);

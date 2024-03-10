@@ -22,7 +22,7 @@ class Projectiles {
     public:
         ofPoint position;           // The current position of the projectile
         bool markedForDeletion;     // Flag to mark the projectile for deletion
-        
+        bool isEnemy; // To identify if bullet is from an enemy or not to render apropiate sprite
         
         // Constructors
         Projectiles(ofPoint p, float angle);            // Constructor to initialize a projectile with position and angle
