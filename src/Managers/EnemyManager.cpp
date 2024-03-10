@@ -249,6 +249,9 @@ void EnemyManager::spawnEnemy(Player* player){
         if (currentScore > 1500) {
             enemyList.push_back(make_unique<EnemyVanguard>(spawnLocation.x, spawnLocation.y));
         } 
+        else if (currentScore > 5000) { 
+            enemyList.push_back(make_unique<EnemyWarship>(spawnLocation.x, spawnLocation.y));
+        }
         else {
             enemyList.push_back(make_unique<EnemyCruiser>(spawnLocation.x, spawnLocation.y));
         }
