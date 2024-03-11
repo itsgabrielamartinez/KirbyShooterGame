@@ -247,10 +247,10 @@ void EnemyManager::spawnEnemy(Player* player){
 
         // Spawn regular enemies if no boss is being spawned
         if (currentScore > 5000) {
-            enemyList.push_back(make_unique<EnemyVanguard>(spawnLocation.x, spawnLocation.y));
+            enemyList.push_back(make_unique<EnemyWarship>(spawnLocation.x, spawnLocation.y));
         } 
         if (currentScore > 1500) { 
-            enemyList.push_back(make_unique<EnemyWarship>(spawnLocation.x, spawnLocation.y));
+            enemyList.push_back(make_unique<EnemyVanguard>(spawnLocation.x, spawnLocation.y));
         }
         if(currentScore >= 0) {
             enemyList.push_back(make_unique<EnemyCruiser>(spawnLocation.x, spawnLocation.y));
