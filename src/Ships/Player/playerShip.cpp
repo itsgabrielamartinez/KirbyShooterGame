@@ -32,7 +32,7 @@ void Player::draw() {
             ofTranslate(this->pos.x, this->pos.y);
             ofRotateDeg(shipOrientation);
 
-            this->shipSprite.draw(-20, -20, 45, 45);
+            this->shipSprite.draw(-20, -20, 60, 60); // size from 45 -> 60
 
             ofPopMatrix();
                 
