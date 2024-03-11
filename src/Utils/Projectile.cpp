@@ -1,19 +1,20 @@
 #include "Projectile.h"
 
 Projectiles::Projectiles(ofPoint p, float angle, bool isPlayer) {
-    this->position = p;
+    this->position = p;                               // ^ check if projectiles are from player
     this->angle = angle;
     width = 7;
     height = 12;
     speed = 10;
     damage = 10;
     markedForDeletion = false;
-    shooter = isPlayer; // bool for checking it the bulletsa are for the player
+    shooter = isPlayer; // bool for checking it the bullets are for the player
+    // SHOOTER is defined so it can be used on the update() and draw() functions
     img.load("Other/Star.png");
 }
 
 Projectiles::Projectiles(ofPoint p, float angle, int dmg, bool isPlayer) {
-    this->position = p;
+    this->position = p;                                     // ^ check if projectiles are from player
     this->angle = angle;
     width = 7;
     height = 12;
@@ -21,11 +22,10 @@ Projectiles::Projectiles(ofPoint p, float angle, int dmg, bool isPlayer) {
     damage = dmg;
     markedForDeletion = false;
     shooter = isPlayer; // bool for checking it the bulletsa are for the player
+    // SHOOTER is defined so it can be used on the update() and draw() functions
     img.load("Other/Star.png");
 
 }
-
-
 
 void Projectiles::update() {    
     // Calculate the new position based on angle and speed
@@ -34,10 +34,9 @@ void Projectiles::update() {
     position.x += vx;
     position.y += vy;
 
-    if(shooter){ // draws the STAR if the bullets are the player's
+    if(shooter){ // updates the STAR if the bullets are the player's
         img.draw(-img.getWidth() / 2, -img.getHeight() / 2);
     }
-
 }
 
 void Projectiles::draw(){
@@ -45,7 +44,7 @@ void Projectiles::draw(){
     ofTranslate(position);
     ofRotateDeg(angle + 90); // Rotate the projectile based on its angle + 90 degrees to rotate in the appropriate orientation
     
-    if(shooter)
+    if(shooter) // draws the STAR if the bullets are the player's
     {
         img.draw(-img.getWidth() / 2, -img.getHeight() / 2);
     } else {
@@ -58,8 +57,6 @@ void Projectiles::draw(){
     }
         
     ofPopMatrix();
-
-
 }
 
 bool Projectiles::bulletIsOutOfBounds() {
