@@ -22,11 +22,11 @@ class Projectiles {
     public:
         ofPoint position;           // The current position of the projectile
         bool markedForDeletion;     // Flag to mark the projectile for deletion
-        bool isEnemy; // To identify if bullet is from an enemy or not to render apropiate sprite
-        
+        bool isPlayer;
+        bool shooter;
         // Constructors
-        Projectiles(ofPoint p, float angle);            // Constructor to initialize a projectile with position and angle
-        Projectiles(ofPoint p, float angle, int dmg);   // Overloaded constructor to also set damage
+        Projectiles(ofPoint p, float angle, bool isPlayer);            // Constructor to initialize a projectile with position and angle
+        Projectiles(ofPoint p, float angle, int dmg, bool isPlayer);   // Overloaded constructor to also set damage
 
         // Getter and Setter Methods
         int getDamage() { return damage; }              // Returns the damage of the projectile

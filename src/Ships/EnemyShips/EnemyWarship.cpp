@@ -1,7 +1,7 @@
 #include "EnemyWarship.h" // almost the same settings(code) as the other enemies (cruiser and vanguard)
 
-EnemyWarship::EnemyWarship(int xpos, int ypos) : EnemyShip(xpos, ypos, 0.5, 10, 80){ //has slower speed
-    amIBoss = false;
+EnemyWarship::EnemyWarship(int xpos, int ypos) : EnemyShip(xpos, ypos, 0.5, 20, 80){ //has slower speed
+    amIBoss = false;                                                     // ^ increased HP from 10 -> 20
     enemyShipSprite.load("CompressedImages/newEnemy-min.png");
     enemyHitBox = new HitBox(pos, enemyShipSprite.getWidth() * 0.2, enemyShipSprite.getHeight() * 0.2);
 }
@@ -24,10 +24,6 @@ void EnemyWarship::update(const ofPoint& playerPos) {
             shoot();
             shotTimer = 0; // resets the timer
         }
-        if (shotTimer % 180 == 0) {
-            shoot();
-            shotTimer = 0; 
-        }
 }
 
 
@@ -46,9 +42,12 @@ void EnemyWarship::draw() {
 
 void EnemyWarship::shoot() {
     // Create a new projectile and add it to the list of bullets
-        isEnemy = true;
-        Projectiles p = Projectiles(pos, shipOrientation + 90);
-        p.setColors(ofColor::red, ofColor::orange);
-        enemyBullets.push_back(p);
-        SoundManager::playSong("bulletSound", false);
+    Projectiles p = Projectiles(pos + 10, shipOrientation + 90, false);
+    Projectiles p2 = Projectiles(pos - 10, shipOrientation + 90, false);
+    p.setColors(ofColor::red, ofColor::orange);
+    p2.setColors(ofColor::red, ofColor::orange);
+    enemyBullets.push_back(p);
+    enemyBullets.push_back(p2);
+    SoundManager::playSong("bulletSound", false);
+        
 }

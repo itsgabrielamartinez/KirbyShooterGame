@@ -61,10 +61,11 @@ void Player::shoot() {
 
     // Check if enough time has passed since the last shot
         if (currentTime - lastShotTime >= shotCooldown) {
-                isEnemy = false;
-                Projectiles p = Projectiles(ofPoint(this->pos.x, this->pos.y), this->shipOrientation);
+            bool isPlayer = true;
+                Projectiles p = Projectiles(ofPoint(this->pos.x, this->pos.y), this->shipOrientation, isPlayer);
                 p.setColors(ofColor::azure, ofColor::blueViolet);
                 this->bullets.push_back(p);
+
 
             // SoundManager::playSong("bulletSound", false);
             SoundManager::playSong("Beam", false);

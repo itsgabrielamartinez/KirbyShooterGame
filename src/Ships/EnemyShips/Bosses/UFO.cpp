@@ -55,7 +55,6 @@ void UFO::update(const ofPoint& playerPos) {
     if(enemyBullets.size() > 0) {
         // Update bullets
         for (Projectiles& bullet : enemyBullets) {
-            isEnemy = true;
             bullet.update();
         }
     }
@@ -101,8 +100,8 @@ void UFO::shoot() {
         float angle = (angleToLeft * (180.0 / PI)) + angleStep * i; // Calculate each bullet's angle within the spread
 
         // Bullet creation code remains the same
-        isEnemy = true;
-        Projectiles bullet(ofPoint(shootingPoint.x, shootingPoint.y), angle);
+        bool isPlayer = false;
+        Projectiles bullet(ofPoint(shootingPoint.x, shootingPoint.y), angle, isPlayer);
         bullet.setColors(ofColor::red, ofColor::orange); // Set desired colors
         enemyBullets.push_back(bullet);
         SoundManager::playSong("bulletSound", false);

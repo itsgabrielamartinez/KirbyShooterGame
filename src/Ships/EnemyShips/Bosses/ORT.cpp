@@ -51,7 +51,6 @@ void ORT::update(const ofPoint& playerPos) {
     if(enemyBullets.size() > 0) {
         // Update bullets
         for (Projectiles& bullet : enemyBullets) {
-            isEnemy = true;
             bullet.update();
         }
     }
@@ -87,8 +86,7 @@ void ORT::shoot() {
 
         // Create and initialize the bullet at the boss's position with the given angle
         // Note: The angle is directly used in the Projectiles constructor
-        isEnemy = true;
-        Projectiles bullet(shootingPoint, angle);
+        Projectiles bullet(shootingPoint, angle, false);
         bullet.setSpeed(3);
         bullet.setColors(ofColor::red, ofColor::orange); // Set desired colors
         enemyBullets.push_back(bullet);

@@ -30,7 +30,6 @@ class EnemyShip {
     public:
         //  For debugging purposes. I added a boolean to toggle the hitboxes for all enemies
         bool showHitboxes = false;
-        bool isEnemy;
         //Main Constructor for the EnemyShip class.
         EnemyShip(int xpos, int ypos, float _speed, int health, int score) {
             pos.x = xpos;

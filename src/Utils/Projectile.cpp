@@ -1,6 +1,6 @@
 #include "Projectile.h"
 
-Projectiles::Projectiles(ofPoint p, float angle) {
+Projectiles::Projectiles(ofPoint p, float angle, bool isPlayer) {
     this->position = p;
     this->angle = angle;
     width = 7;
@@ -8,11 +8,11 @@ Projectiles::Projectiles(ofPoint p, float angle) {
     speed = 10;
     damage = 10;
     markedForDeletion = false;
-
+    shooter = isPlayer; // bool for checking it the bulletsa are for the player
     img.load("Other/Star.png");
 }
 
-Projectiles::Projectiles(ofPoint p, float angle, int dmg) {
+Projectiles::Projectiles(ofPoint p, float angle, int dmg, bool isPlayer) {
     this->position = p;
     this->angle = angle;
     width = 7;
@@ -20,7 +20,7 @@ Projectiles::Projectiles(ofPoint p, float angle, int dmg) {
     speed = 10;
     damage = dmg;
     markedForDeletion = false;
-
+    shooter = isPlayer; // bool for checking it the bulletsa are for the player
     img.load("Other/Star.png");
 
 }
@@ -34,7 +34,9 @@ void Projectiles::update() {
     position.x += vx;
     position.y += vy;
 
-    if(!isEnemy){img.draw(-img.getWidth() / 2, -img.getHeight() / 2);}
+    if(shooter){ // draws the STAR if the bullets are the player's
+        img.draw(-img.getWidth() / 2, -img.getHeight() / 2);
+    }
 
 }
 
@@ -43,7 +45,7 @@ void Projectiles::draw(){
     ofTranslate(position);
     ofRotateDeg(angle + 90); // Rotate the projectile based on its angle + 90 degrees to rotate in the appropriate orientation
     
-    if(isEnemy)
+    if(shooter)
     {
         img.draw(-img.getWidth() / 2, -img.getHeight() / 2);
     } else {
