@@ -1,7 +1,7 @@
 #include "GameOverState.h"
 //Use maps instead of a vector
 GameOverState::GameOverState(){
-    titleImage.load("Menu_Images/introWallpaper.jpg");
+    titleImage.load("Menu_Images/KirbyMenu.jpg");
     titleFont.load("Fonts/Orbitron.ttf", 50);
     textFont.load("Fonts/Orbitron.ttf", 30);
 

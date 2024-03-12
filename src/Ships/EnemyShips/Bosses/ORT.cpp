@@ -86,7 +86,7 @@ void ORT::shoot() {
 
         // Create and initialize the bullet at the boss's position with the given angle
         // Note: The angle is directly used in the Projectiles constructor
-        Projectiles bullet(shootingPoint, angle, false);
+        Projectiles bullet(shootingPoint, angle, 0);
         bullet.setSpeed(3);
         bullet.setColors(ofColor::red, ofColor::orange); // Set desired colors
         enemyBullets.push_back(bullet);

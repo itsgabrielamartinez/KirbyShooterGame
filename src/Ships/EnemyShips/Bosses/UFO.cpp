@@ -2,7 +2,7 @@
 
 
 UFO::UFO(int xpos, int ypos, string name) : Boss(xpos, ypos, 0.5, 500, name) {
-    enemyShipSprite.load("ShipModels/ORT_UFO_BOSS.png");
+    enemyShipSprite.load("ShipModels/MetaKnight.png");
     enemyHitBox = new HitBox(pos.x - 10, pos.y, enemyShipSprite.getWidth() * 0.60, enemyShipSprite.getHeight() * 0.5);
 
 
@@ -100,8 +100,7 @@ void UFO::shoot() {
         float angle = (angleToLeft * (180.0 / PI)) + angleStep * i; // Calculate each bullet's angle within the spread
 
         // Bullet creation code remains the same
-        bool isPlayer = false;
-        Projectiles bullet(ofPoint(shootingPoint.x, shootingPoint.y), angle, isPlayer);
+        Projectiles bullet(ofPoint(shootingPoint.x, shootingPoint.y), angle, 0);
         bullet.setColors(ofColor::red, ofColor::orange); // Set desired colors
         enemyBullets.push_back(bullet);
         SoundManager::playSong("bulletSound", false);

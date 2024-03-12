@@ -17,16 +17,21 @@ class Projectiles {
         int speed;                  // The speed at which the projectile moves
         float angle;                // The angle of the projectile's trajectory
         int damage;                 // The damage the projectile can inflict
-        ofImage img;                // The image of the new projectile
+        ofImage MetaBullet;             
+        ofImage PlayerBullet;
+        ofImage TrooperBullet;
         
     public:
         ofPoint position;           // The current position of the projectile
         bool markedForDeletion;     // Flag to mark the projectile for deletion
-        bool isPlayer;
-        bool shooter;
+        int num;
+        int ShooterIs;
+                    // 0 = boss
+                    // 1 = player
+                    // 2 = troops
         // Constructors
-        Projectiles(ofPoint p, float angle, bool isPlayer);            // Constructor to initialize a projectile with position and angle
-        Projectiles(ofPoint p, float angle, int dmg, bool isPlayer);   // Overloaded constructor to also set damage
+        Projectiles(ofPoint p, float angle, int ShooterIs);            // Constructor to initialize a projectile with position and angle
+        Projectiles(ofPoint p, float angle, int dmg, int ShooterIs);   // Overloaded constructor to also set damage
 
         // Getter and Setter Methods
         int getDamage() { return damage; }              // Returns the damage of the projectile

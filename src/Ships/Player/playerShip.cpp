@@ -61,8 +61,7 @@ void Player::shoot() {
 
     // Check if enough time has passed since the last shot
         if (currentTime - lastShotTime >= shotCooldown) {
-            bool isPlayer = true;
-                Projectiles p = Projectiles(ofPoint(this->pos.x, this->pos.y), this->shipOrientation, isPlayer);
+                Projectiles p = Projectiles(ofPoint(this->pos.x, this->pos.y), this->shipOrientation, 1);
                 p.setColors(ofColor::azure, ofColor::blueViolet);
                 this->bullets.push_back(p);
 

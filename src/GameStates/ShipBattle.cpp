@@ -11,7 +11,7 @@ ShipBattle::ShipBattle() {
     
     font.load("Fonts/Orbitron.ttf", 20, true);
     indicatorFont.load("Fonts/Orbitron.ttf", 10, true);
-    backgroundImage.load("Menu_Images/BattleArea.jpg");
+    backgroundImage.load("Menu_Images/KirbySpace.webp");
 
 }
 
