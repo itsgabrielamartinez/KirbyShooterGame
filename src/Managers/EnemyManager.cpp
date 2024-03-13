@@ -9,6 +9,8 @@
 
     bool EnemyManager::ufoSeen = false;
     bool EnemyManager::ortSeen = false;
+    bool EnemyManager::newbossSeen = false;
+
 
     string EnemyManager::whichBoss = "";
     int EnemyManager::bossWarningTimer = 0;
@@ -233,12 +235,17 @@ void EnemyManager::spawnEnemy(Player* player){
 
         // Check if it's time to spawn a boss
         if (!bossIsActive) { // Ensure no boss is currently active before spawning another
-            if (currentScore > 50000 && !ortSeen) {
+            if (currentScore > 10000 && !newbossSeen) {
+                //Spawn new boss
+                initiateBossSpawn("New Boss"); //eee string se pasa a whichboss
+                newbossSeen = true; 
+            }
+            else if (currentScore > 50000 && !ortSeen) {
                 // Spawn ORT Xibalba
                 initiateBossSpawn("ORT Xibalba");
                 ortSeen = true; // Prevent multiple spawns
             }
-            else if (currentScore > 10000 && !ufoSeen) {
+            else if (currentScore > 10000 && !ufoSeen){
                 // Spawn UFO ORT
                 initiateBossSpawn("Galactica Supercell ORT");
                 ufoSeen = true; // Prevent multiple spawns
@@ -294,6 +301,11 @@ void EnemyManager::spawnBoss(const string& bossType) {
     else if (bossType == "Galactica Supercell ORT") {
         ufoSeen = true;
         auto boss = make_unique<UFO>(ofGetWidth()/2, 20, "Galactica Supercell ORT");
+        bossList.push_back(move(boss));
+    }
+    else if (bossType == "New Boss") {
+        newbossSeen = true;
+        auto boss = make_unique<NewBoss>(ofGetWidth()/2, ofGetHeight()/2, "New Boss");
         bossList.push_back(move(boss));
     }
     // Reset the spawn timer and clear boss spawning flags
