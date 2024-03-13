@@ -19,7 +19,7 @@ void NewBoss::update(const ofPoint& playerPos) {
 
 
     // Shoot bullets in a semi-circular motion
-    if (shotTimer % 50  == 0) { // Adjust the value for the frequency of shooting
+    if (shotTimer % 10  == 0) { // Adjust the value for the frequency of shooting
         shoot();
     }
 
@@ -52,23 +52,23 @@ void NewBoss::draw() {
 
 
 void NewBoss::shoot() {
-    const int numBullets = 36; // Increase the number of bullets for a smoother spiral
-    const float angleStep = 360.0 / numBullets; // Ensure a full circle is covered
+    const int numBullets = 1; // Increase the number of bullets for a smoother spiral
+    //const float angleStep = 360.0 / numBullets; // Ensure a full circle is covered
 
     for (int i = 0; i < numBullets; ++i) {
         // Calculate the angle for each bullet, incorporating the shootAngleOffset
-        float angle = i * angleStep + shootAngleOffset;
+        float angle = i + shootAngleOffset;
 
         // Create and initialize the bullet at the boss's position with the given angle
         // Note: The angle is directly used in the Projectiles constructor
         Projectiles bullet(shootingPoint, angle, false);
-        bullet.setSpeed(3);
+        bullet.setSpeed(7);
         bullet.setColors(ofColor::red, ofColor::orange); // Set desired colors
         enemyBullets.push_back(bullet);
     }   
 
     // Increment the shootAngleOffset for the next call to shoot() to continue the spiral
-    shootAngleOffset += 10.0; // Adjust this value for the desired spiral rotation speed
+    shootAngleOffset += 20.0; // Adjust this value for the desired spiral rotation speed
 
     // Optional: Reset shootAngleOffset to keep it within 0-360 degrees to avoid overflow
     if(shootAngleOffset >= 360.0) {
