@@ -26,9 +26,11 @@ class Projectiles {
         bool markedForDeletion;     // Flag to mark the projectile for deletion
         int num;
         int ShooterIs;
-                    // 0 = boss
-                    // 1 = player
-                    // 2 = troops
+         /*  [ IDs of Shooters ]
+         0 = Meta Knight  (TEMPORARILY USED BY ALL BOSSES)
+         1 = player
+         2 = troops (UNUSED)
+        */
         // Constructors
         Projectiles(ofPoint p, float angle, int ShooterIs);            // Constructor to initialize a projectile with position and angle
         Projectiles(ofPoint p, float angle, int dmg, int ShooterIs);   // Overloaded constructor to also set damage

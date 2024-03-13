@@ -112,7 +112,7 @@ void ShipBattle::draw() {
     for (int i = 0; i < lives_count; i++) // loops for however times there are lives
     {
         lives.draw((ofGetWidth() / 2) + (i * 30) + 35, 60, 30, 30);
-    }                                    // ^ spaces each heart out
+    }                                    // ^ spaces each heart out accordingly
     
 }
 

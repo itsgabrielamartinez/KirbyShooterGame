@@ -8,7 +8,7 @@ Projectiles::Projectiles(ofPoint p, float angle, int ShooterIs) {
     speed = 10;
     damage = 10;
     markedForDeletion = false;
-    num = ShooterIs;
+    num = ShooterIs; // to access ShooterIs into draw & update
 
     PlayerBullet.load("Other/Star.png");
     MetaBullet.load("Other/MetaKnightBullet.png");
@@ -23,7 +23,7 @@ Projectiles::Projectiles(ofPoint p, float angle, int dmg, int  ShooterIs) {
     speed = 10;
     damage = dmg;
     markedForDeletion = false;
-    num = ShooterIs;
+    num = ShooterIs; // to access ShooterIs into draw & update
 
     PlayerBullet.load("Other/Star.png");
     MetaBullet.load("Other/MetaKnightBullet.png");
@@ -37,7 +37,12 @@ void Projectiles::update() {
     position.x += vx;
     position.y += vy;
 
-    if(num != 2){ // updates the STAR if the bullets are the player's
+    /*  [ IDs of Shooters ]
+         0 = Meta Knight  (TEMPORARILY USED BY ALL BOSSES)
+         1 = player
+         2 = troops (UNUSED)
+    */
+    if(num != 2){ // updates the bullets depending on who they're from
         if(num == 1){
             PlayerBullet.draw(-PlayerBullet.getWidth() / 2, -PlayerBullet.getHeight() / 2);
             
@@ -54,7 +59,12 @@ void Projectiles::draw(){
     ofTranslate(position);
     ofRotateDeg(angle + 90); // Rotate the projectile based on its angle + 90 degrees to rotate in the appropriate orientation
     
-    if(num != 2){ // updates the STAR if the bullets are the player's
+     /*  [ IDs of Shooters ]
+         0 = Meta Knight  (TEMPORARILY USED BY ALL BOSSES)
+         1 = player
+         2 = troops (UNUSED)
+    */
+    if(num != 2){ // shows the bullets depending on who is shooting
         if(num == 1){
             PlayerBullet.draw(-PlayerBullet.getWidth() / 2, -PlayerBullet.getHeight() / 2);
             
