@@ -15,7 +15,7 @@ NewBoss::NewBoss(int xpos, int ypos, string name) : Boss(xpos, ypos,0.5, 750, na
 void NewBoss::update(const ofPoint& playerPos) {
     // pos.x += speed;
     enemyHitBox->box.setPosition(pos.x, pos.y);   // Update the hitbox to follow the boss
-    shootingPoint = ofPoint(pos.x, pos.y);   // Update the shooting point
+    shootingPoint = ofPoint(pos.x + 55, pos.y + 50);   // Update the shooting point
 
 
     // Shoot bullets in a semi-circular motion
