@@ -31,12 +31,13 @@ private:
     ofTrueTypeFont font;          // Font for text rendering
     ofTrueTypeFont indicatorFont; // Font for text rendering in regards 
     ofImage backgroundImage;       // Background image of the game
+    ofImage lives;
 
 public:   
     // Public members accessible outside the class
     Player* player;                   // Pointer to the player's ship
-    bool displayBossWarning;          // Flag to display boss warning
-    int lives_count = 2;            // Counts how many lives the player has
+    bool displayBossWarning = false;          // Flag to display boss warning
+    int lives_count = 3;            // Counts how many lives the player has
 
     // Constructor and Destructor
     ShipBattle();                     // Constructor declaration

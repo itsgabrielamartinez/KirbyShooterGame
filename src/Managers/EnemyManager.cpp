@@ -300,7 +300,7 @@ void EnemyManager::spawnBoss(const string& bossType) {
     } 
     else if (bossType == "Galactica Supercell ORT") {
         ufoSeen = true;
-        auto boss = make_unique<UFO>(ofGetWidth()/2, 20, "Galactica Supercell ORT");
+        auto boss = make_unique<UFO>(ofGetWidth()/2, 20, "Meta Knight");
         bossList.push_back(move(boss));
     }
     else if (bossType == "New Boss") {

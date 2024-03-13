@@ -1,7 +1,7 @@
 #include "IntroState.h"
 //Use maps instead of a vector
 IntroState::IntroState(){
-    titleImage.load("Menu_Images/introWallpaper.jpg");
+    titleImage.load("Menu_Images/KirbyMenu.jpg");
     font.load("Fonts/Orbitron.ttf", 50);
 
     Button* PlayButton = new Button(ofGetWidth()/2 - 100, ofGetHeight()/2, 200, 50, "", "Play");
@@ -28,7 +28,7 @@ void IntroState::update() {
 void IntroState::draw(){
     ofSetBackgroundColor(ofColor::black);
     titleImage.draw((ofGetWidth() - titleImage.getWidth())/2, (ofGetHeight() - titleImage.getHeight())/2);
-    font.drawString("Supercell Invaders", ofGetWidth()/4 - 50, ofGetHeight()/4 + 100);
+    font.drawString("Kirby   Invaders", ofGetWidth()/4, ofGetHeight()/4 + 100);
 
     //Draws All of the Buttons 
         for(Button* button : buttons){

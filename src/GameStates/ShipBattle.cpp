@@ -11,7 +11,9 @@ ShipBattle::ShipBattle() {
     
     font.load("Fonts/Orbitron.ttf", 20, true);
     indicatorFont.load("Fonts/Orbitron.ttf", 10, true);
-    backgroundImage.load("Menu_Images/BattleArea.jpg");
+    backgroundImage.load("Menu_Images/KirbySpace.webp");
+    lives.load("Other/Hearts.png");
+
 
 }
 
@@ -79,7 +81,7 @@ void ShipBattle::draw() {
     // Draw the score
     ofSetColor(ofColor::white);
     font.drawString("SCORE " + to_string(playerScore), ofGetWidth() / 2 - 50, 50);
-    indicatorFont.drawString("LIVES: " + to_string(lives_count), ofGetWidth() / 2 - 20, 80);
+    indicatorFont.drawString("LIVES: ", ofGetWidth() / 2 - 20, 80);
 
     // Draw enemies and player
     EnemyManager::drawEnemies();
@@ -105,6 +107,12 @@ void ShipBattle::draw() {
         ofNoFill();
         ofDrawRectangle(ofGetWidth() - 150, 30, 50, 50);
         ofFill();
+    
+    //Draw however many lives the player has left
+    for (int i = 0; i < lives_count; i++) // loops for however times there are lives
+    {
+        lives.draw((ofGetWidth() / 2) + (i * 30) + 35, 60, 30, 30);
+    }                                    // ^ spaces each heart out accordingly
     
 }
 
