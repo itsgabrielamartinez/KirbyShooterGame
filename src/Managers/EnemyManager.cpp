@@ -235,12 +235,12 @@ void EnemyManager::spawnEnemy(Player* player){
 
         // Check if it's time to spawn a boss
         if (!bossIsActive) { // Ensure no boss is currently active before spawning another
-            if (currentScore > 75000 && !newbossSeen) {
+            if (currentScore > 75000 && !newbossSeen && ortSeen && ufoSeen) {
                 //Spawn new boss
-                initiateBossSpawn("New Boss"); //eee string se pasa a whichboss
+                initiateBossSpawn("New Boss"); // string se pasa a whichboss
                 newbossSeen = true; 
             }
-            else if (currentScore > 50000 && !ortSeen) {
+            else if (currentScore > 50000 && !ortSeen && ufoSeen) {
                 // Spawn ORT Xibalba
                 initiateBossSpawn("ORT Xibalba");
                 ortSeen = true; // Prevent multiple spawns
