@@ -235,7 +235,7 @@ void EnemyManager::spawnEnemy(Player* player){
 
         // Check if it's time to spawn a boss
         if (!bossIsActive) { // Ensure no boss is currently active before spawning another
-            if (currentScore > 10000 && !newbossSeen) {
+            if (currentScore > 75000 && !newbossSeen) {
                 //Spawn new boss
                 initiateBossSpawn("New Boss"); //eee string se pasa a whichboss
                 newbossSeen = true; 
