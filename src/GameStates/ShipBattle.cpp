@@ -101,6 +101,8 @@ void ShipBattle::draw() {
 
     // Draw UI elements
     healthBar(player->health, 100);
+    shieldBar(player->shield, 100);
+
     killSpreeTimer(this->killspreeTimer, 150);
     
     //Draw a mini box for the bomb. Make sure to draw the bomb inside this box.
@@ -185,6 +187,16 @@ void ShipBattle::healthBar(int currHealth, int maxHealth) {
     ofSetColor(ofColor::white);
 }
 
+void ShipBattle::shieldBar(int currShield, int maxShield){
+    indicatorFont.drawString("SHIELD", 10, 130);
+    ofNoFill();
+    ofDrawRectangle(10, 140, maxShield *2, 20);
+    ofFill();
+    ofSetColor(ofColor::blue);
+    ofDrawRectangle(10, 140, currShield *2, 20);
+    ofSetColor(ofColor::white);
+}
+
 void ShipBattle::killSpreeTimer(int currTimer, int maxTimer) {
     indicatorFont.drawString("KILL SPREE", 10, 80);
     ofNoFill();
@@ -203,7 +215,7 @@ double ShipBattle::killSpreeMode() {
     // Logic for kill spree mode bonus
     return this->killspreeTimer > 0 ? 1.5 : 1.0;
 }
-
+ 
 double ShipBattle::scoreMultiplier() {
     // Logic for score multiplier based on current score
     if (playerScore >= 350) return 3.5;

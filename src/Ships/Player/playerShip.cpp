@@ -6,6 +6,7 @@ Player::Player(int Xposition, int Yposition){
     pos.x = Xposition;
     pos.y = Yposition;
     health = 100;
+    shield = 0;
     velocity.set(0, 0);
     this->shipSprite.load("ShipModels/KirbyShip.png");
 
