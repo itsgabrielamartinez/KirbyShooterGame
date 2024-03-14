@@ -10,7 +10,6 @@ class Player{
 
     private:
         ofImage shipSprite;                 // Sprite for the ship   
-
         int score;                          // Score of the player
 
     // === Attributes related to movement ===
@@ -33,7 +32,7 @@ class Player{
 
        // === Public attributes ===
         int health;                         // Needed in public for ease of use and direct access
-        int shield;
+        float shield;
         int shipOrientation;                // Orientation of the ship
         unordered_map<int, bool> keyMap;    // A Map is used to handle the keys pressed
         vector<Projectiles> bullets;        // List of bullets
@@ -41,6 +40,7 @@ class Player{
         HitBox hitBox;                      // Hitbox for the player
         bool showHitbox = false;
         bool isEnemy;                       // to check if its the player shooting
+        bool ForceShieldOn = false;                  //Check if the force shield is on
 
     // === Constructors ===
         Player();                                      // Default Constructor
@@ -52,6 +52,7 @@ class Player{
     // Main method to draw the playerShip
         void draw(); 
         ofImage getSprite(){return shipSprite;}
+        ofImage forceShield;                // Force Shield
     /*
         Main method to update the playerShip. It handles the movement indirectly by calling processPressedKeys(), and updates the position.
         This is the brain of the class.

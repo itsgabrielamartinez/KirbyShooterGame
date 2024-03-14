@@ -9,6 +9,7 @@ Player::Player(int Xposition, int Yposition){
     shield = 0;
     velocity.set(0, 0);
     this->shipSprite.load("ShipModels/KirbyShip.png");
+    forceShield.load("ForceShield.png");
 
     this->shipOrientation = 0;
     accelerationAmount = 5.0; // Adjust the value as needed
@@ -33,7 +34,10 @@ void Player::draw() {
             ofTranslate(this->pos.x, this->pos.y);
             ofRotateDeg(shipOrientation);
 
-            this->shipSprite.draw(-20, -20, 60, 60); // size from 45 -> 60
+            if (ForceShieldOn){
+                forceShield.draw(-20, -20, 80, 80);
+            }
+            this->shipSprite.draw(-20, -20, 70, 70); // size from 45 -> 60
 
             ofPopMatrix();
                 
@@ -42,7 +46,7 @@ void Player::draw() {
 }
 
 void Player::update() {
-    processPressedKeys();  // Process the pressed keys and calculate orientation change
+    processPressedKeys();  //  the pressed keys and calculate orientation change
 
     velocity.limit(maxSpeed); // Limit the velocity to the maximum speed. Limit es ya una funcion de open frameworks
             
@@ -53,6 +57,12 @@ void Player::update() {
 
     draw();  // Draw the ship
 
+    if (ForceShieldOn == true){
+        shield = shield - 0.3;
+        if (shield <= 0){ //Force Shield se acab
+            ForceShieldOn = false;  
+        }
+    }
 }
 
 void Player::shoot() { 
@@ -95,6 +105,7 @@ void Player::processPressedKeys() {
     if(keyMap['s']) movement('s');
     if(keyMap['d']) movement('d');
     if(keyMap['a']) movement('a');
+    if(keyMap['q']) movement('q');
     if(keyMap[OF_KEY_SHIFT]) movement(OF_KEY_SHIFT);
 
     if(keyMap[' ']) shoot();
@@ -140,4 +151,8 @@ void Player::movement(char keyPressed) {
         // Rotate the ship clockwise
         shipOrientation += rotationSpeed;
         }
+
+    if (keyPressed == 'q' && shield == 100){
+        ForceShieldOn = true;
+    }
     }   

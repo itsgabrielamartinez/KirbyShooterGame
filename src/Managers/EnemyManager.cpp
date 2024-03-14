@@ -11,7 +11,6 @@
     bool EnemyManager::ortSeen = false;
     bool EnemyManager::newbossSeen = false;
 
-
     string EnemyManager::whichBoss = "";
     int EnemyManager::bossWarningTimer = 0;
 
@@ -72,7 +71,9 @@ void EnemyManager::manageCollisions(Player* player) {
         for (auto& bullet : player->bullets) {
             if (!bullet.bulletIsOutOfBounds() && enemy->getHitBox()->isHit(bullet)) {
                 player->health = min(player->health + 3.0, 100.0); // Reward the player by healing them
-                player->shield = min(player->shield + 3.0, 100.0); //Fills the bar up to 100 for each player bullet collision
+                if (player->ForceShieldOn == false){ //si no tiene el shield
+                    player->shield = min(player->shield + 3.0, 100.0); //Fills the bar up to 100 for each player bullet collision
+                }
 
                 enemy->takeDamage(bullet.getDamage());            // Enemy will take damage from the bullet
                 if (enemy->isDead()) {
@@ -92,8 +93,9 @@ void EnemyManager::manageCollisions(Player* player) {
 
         for (auto& bullet : enemy->getBullets()) {
             if (!bullet.bulletIsOutOfBounds() && player->hitBox.isHit(bullet)) {
-
-                player->health = max(player->health - 10.0, 0.0);       // Player takes damage 
+                if (player->ForceShieldOn == false){ //if player does not have shield
+                    player->health = max(player->health - 10.0, 0.0);       // Player takes damage 
+                }
                 
                 bullet.markForDeletion(); // Mark bullet for deletion (without it you would have a memory leak (Ask Bienve what are memory leaks))
             }
@@ -126,8 +128,9 @@ void EnemyManager::manageCollisions(Player* player) {
     for (auto& Boss : bossList) {
         for (auto& bullet : Boss->getBullets()) {
             if (!bullet.bulletIsOutOfBounds() && player->hitBox.isHit(bullet)) {
-
-                player->health = max(player->health - 10.0, 0.0);       // Player takes damage 
+                if (player->ForceShieldOn == false){ //if player does not have shield
+                    player->health = max(player->health - 10.0, 0.0);       // Player takes damage 
+                }
                 bullet.markForDeletion(); // Mark bullet for deletion
             }
         }
