@@ -72,7 +72,7 @@ void EnemyManager::manageCollisions(Player* player) {
         for (auto& bullet : player->bullets) {
             if (!bullet.bulletIsOutOfBounds() && enemy->getHitBox()->isHit(bullet)) {
                 player->health = min(player->health + 3.0, 100.0); // Reward the player by healing them
-                player->shield = max(player->shield + 3.0, 100.0);
+                player->shield = min(player->shield + 3.0, 100.0); //Fills the bar up to 100 for each player bullet collision
 
                 enemy->takeDamage(bullet.getDamage());            // Enemy will take damage from the bullet
                 if (enemy->isDead()) {
