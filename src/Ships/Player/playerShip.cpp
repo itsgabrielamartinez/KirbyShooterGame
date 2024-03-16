@@ -37,7 +37,7 @@ void Player::draw() {
             if (ForceShieldOn){
                 this->forceShield.draw(-25, -20, 80, 80);
             }
-            this->shipSprite.draw(-20, -20, 70, 70); // size from 45 -> 60
+            this->shipSprite.draw(-35, -35, 70, 70); // size from 45 -> 60
 
             ofPopMatrix();
                 

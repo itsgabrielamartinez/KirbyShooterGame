@@ -39,8 +39,7 @@ class Player{
         ofPoint pos;                        // Position of the player
         HitBox hitBox;                      // Hitbox for the player
         bool showHitbox = false;
-        bool isEnemy;                       // to check if its the player shooting
-        bool ForceShieldOn = false;                  //Check if the force shield is on
+        bool ForceShieldOn = false;         //Check if the force shield is on
 
     // === Constructors ===
         Player();                                      // Default Constructor
