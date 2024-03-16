@@ -9,7 +9,7 @@ Player::Player(int Xposition, int Yposition){
     shield = 0;
     velocity.set(0, 0);
     this->shipSprite.load("ShipModels/KirbyShip.png");
-    forceShield.load("ForceShield.png");
+    this->forceShield.load("CompressedImages/ForceShield.png");
 
     this->shipOrientation = 0;
     accelerationAmount = 5.0; // Adjust the value as needed
@@ -35,7 +35,7 @@ void Player::draw() {
             ofRotateDeg(shipOrientation);
 
             if (ForceShieldOn){
-                forceShield.draw(-20, -20, 80, 80);
+                this->forceShield.draw(-25, -20, 80, 80);
             }
             this->shipSprite.draw(-20, -20, 70, 70); // size from 45 -> 60
 
