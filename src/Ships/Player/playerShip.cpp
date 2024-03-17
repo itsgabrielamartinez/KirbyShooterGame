@@ -34,7 +34,7 @@ void Player::draw() {
             ofTranslate(this->pos.x, this->pos.y);
             ofRotateDeg(shipOrientation);
 
-            if (!ForceShieldOn){
+            if (ForceShieldOn){
                 this->forceShield.draw(-40, -40, 84, 84);
             }
             this->shipSprite.draw(-35, -35, 70, 70); // size from 45 -> 60
