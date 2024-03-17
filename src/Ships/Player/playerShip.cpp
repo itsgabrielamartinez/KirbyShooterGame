@@ -34,11 +34,11 @@ void Player::draw() {
             ofTranslate(this->pos.x, this->pos.y);
             ofRotateDeg(shipOrientation);
 
-            if (ForceShieldOn){
-                this->forceShield.draw(-25, -20, 80, 80);
+            if (!ForceShieldOn){
+                this->forceShield.draw(-40, -40, 84, 84);
             }
             this->shipSprite.draw(-35, -35, 70, 70); // size from 45 -> 60
-
+                                //  ^    ^  changed from -20 to -35 to fix offset
             ofPopMatrix();
                 
         // Draw the hitbox around the player ship. Uncomment this line for testing purposes
@@ -154,5 +154,6 @@ void Player::movement(char keyPressed) {
 
     if (keyPressed == 'q' && shield == 100){
         ForceShieldOn = true;
+        
     }
-    }   
+}
