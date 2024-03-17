@@ -15,7 +15,8 @@ Player::Player(int Xposition, int Yposition){
     accelerationAmount = 5.0; // Adjust the value as needed
     score = 0;
     hitBox =  HitBox(pos, shipSprite.getWidth() * 0.25, shipSprite.getHeight() * 0.15);
-            
+    damage = 10;
+    upgraded = 1; // if 1 regular ship, if 2 upgraded player
     lastShotTime = 0;
     shotCooldown = 0.1;  // Set the cooldown duration to 0.5 seconds (adjust as needed)
 
@@ -72,7 +73,7 @@ void Player::shoot() {
 
     // Check if enough time has passed since the last shot
         if (currentTime - lastShotTime >= shotCooldown) {
-                Projectiles p = Projectiles(ofPoint(this->pos.x, this->pos.y), this->shipOrientation, 1);
+                Projectiles p = Projectiles(ofPoint(this->pos.x, this->pos.y), this->shipOrientation, damage, upgraded);
                 p.setColors(ofColor::azure, ofColor::blueViolet);
                 this->bullets.push_back(p);
 
@@ -156,4 +157,10 @@ void Player::movement(char keyPressed) {
         ForceShieldOn = true;
         
     }
+}
+
+void Player::BossDefeat(){
+    this->shipSprite.load("ShipModels/KirbyShipUp.png");
+    this->damage = 25;
+    this->upgraded = 2;
 }

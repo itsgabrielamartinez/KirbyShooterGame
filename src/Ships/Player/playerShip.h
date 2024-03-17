@@ -19,6 +19,8 @@ class Player{
         float accelerationAmount;   // Amount of acceleration
         bool isMoving = false;      // Flag to track if a movement key is being held
         float damping = 0.95;       // Damping factor for slowing down
+        int damage = 10;
+        int upgraded = 1;
 
        // === Attributes related to shooting ===
         float lastShotTime;                // Last time a shot was fired
@@ -80,4 +82,6 @@ class Player{
         void removePressedKey(int key);      // Function to remove a pressed key from the keyMap 
         void movement(char keyPressed);     // Function that will handle the movement for the ship
 
+    // Checks if the boss was defeated
+        void BossDefeat();
 };

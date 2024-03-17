@@ -12,7 +12,7 @@ Projectiles::Projectiles(ofPoint p, float angle, int ShooterIs) {
 
     PlayerBullet.load("Other/Star.png");
     MetaBullet.load("Other/MetaKnightBullet.png");
-    TrooperBullet.load("Other/Star.png"); // temp
+    UpgradedBullet.load("Other/Star.png");
 }
 
 Projectiles::Projectiles(ofPoint p, float angle, int dmg, int  ShooterIs) {
@@ -27,7 +27,7 @@ Projectiles::Projectiles(ofPoint p, float angle, int dmg, int  ShooterIs) {
 
     PlayerBullet.load("Other/Star.png");
     MetaBullet.load("Other/MetaKnightBullet.png");
-    TrooperBullet.load("Other/Star.png"); // temp
+    UpgradedBullet.load("Other/UpgradedStar.png");
 }
 
 void Projectiles::update() {    
@@ -40,17 +40,16 @@ void Projectiles::update() {
     /*  [ IDs of Shooters ]
          0 = Meta Knight  (TEMPORARILY USED BY ALL BOSSES)
          1 = player
-         2 = troops (UNUSED)
+         2 = upgraded player
     */
-    if(num != 2){ // updates the bullets depending on who they're from
-        if(num == 1){
-            PlayerBullet.draw(-PlayerBullet.getWidth() / 2, -PlayerBullet.getHeight() / 2);
-            
-        } else if(num== 0){
+    if(num == 0){
             MetaBullet.draw(-MetaBullet.getWidth() / 2, -MetaBullet.getHeight() / 2);
-        }
 
-        
+    } else if(num == 1){
+            PlayerBullet.draw(-PlayerBullet.getWidth() / 2, -PlayerBullet.getHeight() / 2);
+ 
+    } else if(num == 2){
+            UpgradedBullet.draw(-MetaBullet.getWidth() / 2, -MetaBullet.getHeight() / 2);     
     }
 }
 
@@ -62,15 +61,16 @@ void Projectiles::draw(){
      /*  [ IDs of Shooters ]
          0 = Meta Knight  (TEMPORARILY USED BY ALL BOSSES)
          1 = player
-         2 = troops (UNUSED)
+         2 = upgraded player
     */
-    if(num != 2){ // shows the bullets depending on who is shooting
-        if(num == 1){
-            PlayerBullet.draw(-PlayerBullet.getWidth() / 2, -PlayerBullet.getHeight() / 2);
-            
-        } else if(num == 0){
+    if(num == 0){
             MetaBullet.draw(-MetaBullet.getWidth() / 2, -MetaBullet.getHeight() / 2);
-        }
+
+    } else if(num == 1){
+            PlayerBullet.draw(-PlayerBullet.getWidth() / 2, -PlayerBullet.getHeight() / 2);
+ 
+    } else if(num == 2){
+            UpgradedBullet.draw(-UpgradedBullet.getWidth() / 2, -UpgradedBullet.getHeight() / 2);
 
         
     } else {

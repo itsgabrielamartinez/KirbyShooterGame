@@ -19,7 +19,7 @@ class Projectiles {
         int damage;                 // The damage the projectile can inflict
         ofImage MetaBullet;             
         ofImage PlayerBullet;
-        ofImage TrooperBullet;
+        ofImage UpgradedBullet;
         
     public:
         ofPoint position;           // The current position of the projectile
@@ -29,7 +29,7 @@ class Projectiles {
          /*  [ IDs of Shooters ]
          0 = Meta Knight  (TEMPORARILY USED BY ALL BOSSES)
          1 = player
-         2 = troops (UNUSED)
+         2 = upgraded player
         */
         // Constructors
         Projectiles(ofPoint p, float angle, int ShooterIs);            // Constructor to initialize a projectile with position and angle

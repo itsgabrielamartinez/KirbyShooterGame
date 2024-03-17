@@ -125,6 +125,8 @@ void EnemyManager::manageCollisions(Player* player) {
                     SoundManager::playSong("shipDestroyed", false);
                     pointsPerUpdateCycle += Boss->getPoints();
                     resetKillSpreeTimer(150);
+
+                    player->BossDefeat();
                 }
 
                 bullet.markForDeletion(); // Mark bullet for deletion
