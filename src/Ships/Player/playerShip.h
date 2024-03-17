@@ -42,6 +42,7 @@ class Player{
         HitBox hitBox;                      // Hitbox for the player
         bool showHitbox = false;
         bool ForceShieldOn = false;         //Check if the force shield is on
+        bool hasBomb = false;
 
     // === Constructors ===
         Player();                                      // Default Constructor
@@ -54,6 +55,7 @@ class Player{
         void draw(); 
         ofImage getSprite(){return shipSprite;}
         ofImage forceShield;                // Force Shield
+        ofImage bombImage;
     /*
         Main method to update the playerShip. It handles the movement indirectly by calling processPressedKeys(), and updates the position.
         This is the brain of the class.

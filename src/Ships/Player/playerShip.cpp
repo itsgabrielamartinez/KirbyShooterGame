@@ -41,6 +41,10 @@ void Player::draw() {
             this->shipSprite.draw(-35, -35, 70, 70); // size from 45 -> 60
                                 //  ^    ^  changed from -20 to -35 to fix offset
             ofPopMatrix();
+
+            if (hasBomb){
+                this->bombImage.draw(ofGetWidth() - 150, 30, 75, 75);
+            }
                 
         // Draw the hitbox around the player ship. Uncomment this line for testing purposes
             if(showHitbox)  this->hitBox.draw();
@@ -161,6 +165,8 @@ void Player::movement(char keyPressed) {
 
 void Player::BossDefeat(){
     this->shipSprite.load("ShipModels/KirbyShipUp.png");
+    this->bombImage.load("CompressedImages/Bomb-min.png");
+    hasBomb = true;
     this->damage = 25;
     this->upgraded = 2;
 }

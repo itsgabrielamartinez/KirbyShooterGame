@@ -107,7 +107,7 @@ void ShipBattle::draw() {
     
     //Draw a mini box for the bomb. Make sure to draw the bomb inside this box.
         ofNoFill();
-        ofDrawRectangle(ofGetWidth() - 150, 30, 50, 50);
+        ofDrawRectangle(ofGetWidth() - 150, 30, 75, 75);
         ofFill();
     
     //Draw however many lives the player has left
