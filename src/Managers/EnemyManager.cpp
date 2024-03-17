@@ -84,6 +84,13 @@ void EnemyManager::manageCollisions(Player* player) {
                 bullet.markForDeletion(); // Mark bullet for deletion
             }
         }
+
+        if(!player->ForceShieldOn){
+            if(enemy->getHitBox()->box.inside(player->pos.x, player->pos.y)){
+                player->health = max(player->health - 1.0, 0.0); // Player grdually loses health if 
+                }                                               // they're inside the enemy hitBox
+        }   
+                                                      
     }
 
     enemyList.erase(remove_if(enemyList.begin(), enemyList.end(), [](const unique_ptr<EnemyShip>& enemy){ return !enemy; }), enemyList.end());
@@ -123,6 +130,11 @@ void EnemyManager::manageCollisions(Player* player) {
                 bullet.markForDeletion(); // Mark bullet for deletion
             }
         }
+        if(!player->ForceShieldOn){
+            if(Boss->getHitBox()->box.inside(player->pos.x, player->pos.y)){
+                player->health = max(player->health - 5.0, 0.0); // Player grdually loses health if 
+                }                                               // they're inside the enemy hitBox
+        }   
     }
 
     for (auto& Boss : bossList) {
