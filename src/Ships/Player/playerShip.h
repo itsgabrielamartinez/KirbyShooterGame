@@ -43,6 +43,8 @@ class Player{
         bool showHitbox = false;
         bool ForceShieldOn = false;         //Check if the force shield is on
         bool hasBomb = false;
+        bool bombedEnemy = false;
+        bool bombedBoss = false;
 
     // === Constructors ===
         Player();                                      // Default Constructor

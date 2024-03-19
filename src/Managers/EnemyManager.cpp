@@ -58,7 +58,6 @@ void EnemyManager::updateEnemies(Player* player){
     // Remove enemies that have been marked for deletion
     removeEnemies();
 
-
 }
 
 
@@ -66,7 +65,13 @@ void EnemyManager::manageCollisions(Player* player) {
 
   // Handle collisions between player bullets and enemies
     for (auto& enemy : enemyList) {
-            enemy->showHitboxes = toggleHitBoxes;
+        enemy->showHitboxes = toggleHitBoxes;
+        if (player->bombedEnemy){   //kills enemies instantly 
+            enemy->takeDamage(25);
+            if (enemy->isDead()) {
+                    SoundManager::playSong("shipDestroyed", false);
+                }
+        }
 
         for (auto& bullet : player->bullets) {
             if (!bullet.bulletIsOutOfBounds() && enemy->getHitBox()->isHit(bullet)) {
@@ -87,17 +92,19 @@ void EnemyManager::manageCollisions(Player* player) {
 
         if(!player->ForceShieldOn){
             if(enemy->getHitBox()->box.inside(player->pos.x, player->pos.y)){
-                player->health = max(player->health - 1.0, 0.0); // Player grdually loses health if 
+                player->health = max(player->health - 0.5, 0.0); // Player gradually loses health if 
                 }                                               // they're inside the enemy hitBox
-        }   
+        }
                                                       
+    }
+    if (enemyList.size() == 0 && player->bombedEnemy){ //If all enemies are killed, de-activate bomb
+        player->bombedEnemy = false;
     }
 
     enemyList.erase(remove_if(enemyList.begin(), enemyList.end(), [](const unique_ptr<EnemyShip>& enemy){ return !enemy; }), enemyList.end());
 
     // Handle collisions between enemy bullets and the player
     for (auto& enemy : enemyList) {
-
         for (auto& bullet : enemy->getBullets()) {
             if (!bullet.bulletIsOutOfBounds() && player->hitBox.isHit(bullet)) {
                 if (player->ForceShieldOn == false){ //if player does not have shield
@@ -111,6 +118,21 @@ void EnemyManager::manageCollisions(Player* player) {
 
     for (auto& Boss : bossList) {
         Boss->showHitboxes = toggleHitBoxes;
+        if (player->bombedBoss){   //boss takes damage for the bomb
+            Boss->takeDamage(70);
+            player->bombedBoss = false;
+            if (Boss->isDead()) {                 
+                    SoundManager::stopSong(whichBoss);
+                    SoundManager::playSong("battle", false);
+                    bossHasDied();
+                    SoundManager::playSong("shipDestroyed", false);
+                    pointsPerUpdateCycle += Boss->getPoints();
+                    resetKillSpreeTimer(150);
+
+                    player->BossDefeat();
+                }
+        }
+
 
         for (auto& bullet : player->bullets) {
             
@@ -134,7 +156,7 @@ void EnemyManager::manageCollisions(Player* player) {
         }
         if(!player->ForceShieldOn){
             if(Boss->getHitBox()->box.inside(player->pos.x, player->pos.y)){
-                player->health = max(player->health - 5.0, 0.0); // Player grdually loses health if 
+                player->health = max(player->health - 2.0, 0.0); // Player gradually loses health if 
                 }                                               // they're inside the enemy hitBox
         }   
     }

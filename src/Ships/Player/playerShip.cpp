@@ -110,8 +110,11 @@ void Player::processPressedKeys() {
     if(keyMap['s']) movement('s');
     if(keyMap['d']) movement('d');
     if(keyMap['a']) movement('a');
-    if(keyMap['q']) movement('q');
-    if(keyMap[OF_KEY_SHIFT]) movement(OF_KEY_SHIFT);
+
+    if(keyMap['q']) movement('q'); //shield
+
+
+    if(keyMap[OF_KEY_SHIFT]) movement(OF_KEY_SHIFT); //sprint
 
     if(keyMap[' ']) shoot();
 
@@ -159,8 +162,8 @@ void Player::movement(char keyPressed) {
 
     if (keyPressed == 'q' && shield == 100){
         ForceShieldOn = true;
-        
     }
+
 }
 
 void Player::BossDefeat(){
