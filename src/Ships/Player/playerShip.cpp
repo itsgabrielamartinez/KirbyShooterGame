@@ -1,6 +1,5 @@
 #include "playerShip.h"
 
-
 //Parametrized Constructor for the playerShip
 Player::Player(int Xposition, int Yposition){
     pos.x = Xposition;
@@ -48,7 +47,8 @@ void Player::draw() {
                 
         // Draw the hitbox around the player ship. Uncomment this line for testing purposes
             if(showHitbox)  this->hitBox.draw();
-}
+            
+}   
 
 void Player::update() {
     processPressedKeys();  //  the pressed keys and calculate orientation change
@@ -112,7 +112,7 @@ void Player::processPressedKeys() {
     if(keyMap['a']) movement('a');
 
     if(keyMap['q']) movement('q'); //shield
-
+    if(keyMap['e']) DeployBomb();
 
     if(keyMap[OF_KEY_SHIFT]) movement(OF_KEY_SHIFT); //sprint
 
@@ -172,4 +172,12 @@ void Player::BossDefeat(){
     hasBomb = true;
     this->damage = 25;
     this->upgraded = 2;
+}
+
+void Player::DeployBomb(){
+     if (this->hasBomb){
+        this->bombedEnemy = true; //kills enemies
+        this->bombedBoss = true; //damages boss
+        this->hasBomb = false;   
+    }
 }

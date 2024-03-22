@@ -88,4 +88,7 @@ class Player{
 
     // Checks if the boss was defeated
         void BossDefeat();
+
+    // For bomb deployment
+        void DeployBomb();
 };

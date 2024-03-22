@@ -3,7 +3,7 @@
 EnemyWarship::EnemyWarship(int xpos, int ypos) : EnemyShip(xpos, ypos, 0.5, 20, 80){ //has slower speed
     amIBoss = false;                                                     // ^ increased HP from 10 -> 20
     enemyShipSprite.load("CompressedImages/newEnemy-min.png");
-    enemyHitBox = new HitBox(pos, enemyShipSprite.getWidth() * 0.2, enemyShipSprite.getHeight() * 0.2);
+    enemyHitBox = new HitBox(pos, 68, 68);
 }
 
 void EnemyWarship::update(const ofPoint& playerPos) {
