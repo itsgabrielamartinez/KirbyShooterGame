@@ -41,7 +41,7 @@ class EnemyShip {
             shipOrientation = 0;
             rotationSpeed = 1.0;
             shotTimer = 1; //Starts at 1 instead of 0 to avoid the ship shooting as soon as the ship spawns
-            this->dead = false;
+            this->dead = false;            
         }
 
         // Pure virtual method to be implemented by the individual enemy classes
@@ -49,6 +49,10 @@ class EnemyShip {
         virtual void draw() = 0;
         virtual void shoot() = 0;
 
+        // To be able to change the speed when needed for all new spawning ships
+        void setSpeed(float newSpeed) {
+            speed = newSpeed;
+        }
 
         // Getters
         bool isBoss() { return amIBoss; }
@@ -76,7 +80,7 @@ class EnemyShip {
                 enemyBullets.end());
         }
     
-
+    
 
 
 

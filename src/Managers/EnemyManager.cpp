@@ -72,6 +72,20 @@ void EnemyManager::manageCollisions(Player* player) {
                     SoundManager::playSong("shipDestroyed", false);
                 }
         }
+        // Ability handlers
+        if (player->usingAbility){
+            enemy->setSpeed(10); // enemies are attracted to the player faster
+            if(enemy->getHitBox()->box.inside(player->pos.x, player->pos.y)){
+                enemy->takeDamage(100); // enemies instantly die when in our hitbox area
+                player->health = min(player->health + 3.0, 100.0); // Reward the player by healing them
+                // Dead enemy handler
+                if (enemy->isDead()) { 
+                    SoundManager::playSong("shipDestroyed", false);
+                    pointsPerUpdateCycle += enemy->getPoints();
+                    resetKillSpreeTimer(150);
+                }
+            }
+        }
 
         for (auto& bullet : player->bullets) {
             if (!bullet.bulletIsOutOfBounds() && enemy->getHitBox()->isHit(bullet)) {
@@ -90,10 +104,10 @@ void EnemyManager::manageCollisions(Player* player) {
             }
         }
 
-        if(!player->ForceShieldOn){
+        if(!player->ForceShieldOn && !player->usingAbility){
             if(enemy->getHitBox()->box.inside(player->pos.x, player->pos.y)){
-                player->health = max(player->health - 0.5, 0.0); // Player gradually loses health if 
-                }                                               // they're inside the enemy hitBox
+                player->health = max(player->health - 0.75, 0.0); // Player loses health if enemy hits them
+                }                     
         }
                                                       
     }
@@ -154,9 +168,9 @@ void EnemyManager::manageCollisions(Player* player) {
                 bullet.markForDeletion(); // Mark bullet for deletion
             }
         }
-        if(!player->ForceShieldOn){
+        if(!player->ForceShieldOn && !player->usingAbility){
             if(Boss->getHitBox()->box.inside(player->pos.x, player->pos.y)){
-                player->health = max(player->health - 2.0, 0.0); // Player gradually loses health if 
+                player->health = max(player->health - 3.0, 0.0); // Player loses health if 
                 }                                               // they're inside the enemy hitBox
         }   
     }
@@ -165,7 +179,7 @@ void EnemyManager::manageCollisions(Player* player) {
         for (auto& bullet : Boss->getBullets()) {
             if (!bullet.bulletIsOutOfBounds() && player->hitBox.isHit(bullet)) {
                 if (player->ForceShieldOn == false){ //if player does not have shield
-                    player->health = max(player->health - 10.0, 0.0);       // Player takes damage 
+                    player->health = max(player->health - 2.0, 0.0);       // Player takes damage 
                 }
                 bullet.markForDeletion(); // Mark bullet for deletion
             }
@@ -302,7 +316,6 @@ void EnemyManager::spawnEnemy(Player* player){
         if(currentScore >= 0) {
             enemyList.push_back(make_unique<EnemyCruiser>(spawnLocation.x, spawnLocation.y));
         }
-
         enemySpawnTimer = 0; // Reset timer after spawning
     }
     
@@ -335,7 +348,7 @@ void EnemyManager::spawnBoss(const string& bossType) {
     // Based on bossType, spawn the actual boss
     if (bossType == "ORT Xibalba") {
         ortSeen = true;   
-        auto boss = make_unique<ORT>(0, ofGetHeight()/2 -50, "ORT Xibalba");
+        auto boss = make_unique<ORT>(0, ofGetHeight()/2 -50, "King Dedede");
         bossList.push_back(move(boss));
     } 
     else if (bossType == "Galactica Supercell ORT") {
@@ -345,7 +358,7 @@ void EnemyManager::spawnBoss(const string& bossType) {
     }
     else if (bossType == "New Boss") {
         newbossSeen = true;
-        auto boss = make_unique<NewBoss>(ofGetWidth()/2, ofGetHeight()/2, "New Boss");
+        auto boss = make_unique<NewBoss>(ofGetWidth()/2, ofGetHeight()/2, "Magalor");
         bossList.push_back(move(boss));
     }
     // Reset the spawn timer and clear boss spawning flags
@@ -362,14 +375,14 @@ void EnemyManager::bossHasDied() {
 
 int EnemyManager::whichSpawnInterval(int playerScore) {
     // Simplified example, adjust intervals as needed
-    if (!bossIsActive && ortSeen) return 5;
-    if (!bossIsActive && ufoSeen) return 10;
-    if (bossIsActive) return 150; // Slower spawn rate if a boss is active
-    if (playerScore < 1000) return 60; // Fast spawn rate for low scores
-    if (playerScore < 5000) return 80; // Slower spawn as difficulty increases
-
-
-    return 100; // Default slowest spawn rate for very high scores or when a boss is likely
+    if (playerScore < 5000) return 50; // Decrease spawn interval for low scores
+    if (playerScore < 1000) return 70; // Moderate spawn interval for medium scores
+    if (!bossIsActive && ortSeen) return 100; 
+    if (!bossIsActive && ufoSeen) return 130; 
+    if (!bossIsActive && newbossSeen) return 160;;
+    if (bossIsActive) return 200; // Increase spawn interval when a boss is active
+ 
+    return 250; // Default spawn interval for high scores or when a boss is likely
 }
 
 void EnemyManager::cleanUp() {

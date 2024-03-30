@@ -21,6 +21,7 @@ void ofApp::setup(){
     SoundManager::loadSong("button", "Sounds/buttonInteract.mp3");
     SoundManager::loadSong("bulletSound", "Sounds/shootingSound.mp3");
     SoundManager::loadSong("Beam", "Sounds/Laser_Beam.mp3");
+    SoundManager::loadSong("KirbyAbility", "Sounds/KirbyInhale.mp3"); // sound Kirby makes when usong ability
 
 //States
     intro = new IntroState();

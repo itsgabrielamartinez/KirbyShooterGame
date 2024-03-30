@@ -1,7 +1,7 @@
 #include "ORT.h"
 
 ORT::ORT(int xpos, int ypos, string name) : Boss(xpos, ypos,0.5, 750, name) {
-    enemyShipSprite.load("CompressedImages/ORT_Xibalba-min.png");
+    enemyShipSprite.load("ShipModels/KingDeDeDe.png");
     enemyHitBox = new HitBox(pos.x, pos.y - 30, enemyShipSprite.getWidth() * 0.05, enemyShipSprite.getHeight() * 0.075);
     
     shootingPoint = ofPoint(pos.x + enemyHitBox->box.getWidth(), pos.y + enemyHitBox->box.getHeight() / 2);
@@ -77,7 +77,7 @@ void ORT::draw() {
 
 
 void ORT::shoot() {
-    const int numBullets = 36; // Increase the number of bullets for a smoother spiral
+    const int numBullets = 30; // Increase the number of bullets for a smoother spiral
     const float angleStep = 360.0 / numBullets; // Ensure a full circle is covered
 
     for (int i = 0; i < numBullets; ++i) {

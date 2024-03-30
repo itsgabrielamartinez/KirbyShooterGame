@@ -1,6 +1,6 @@
 #include "NewBoss.h"
 
-NewBoss::NewBoss(int xpos, int ypos, string name) : Boss(xpos, ypos,0.5, 750, name) {
+NewBoss::NewBoss(int xpos, int ypos, string name) : Boss(xpos, ypos,0.5, 950, name) {
     enemyShipSprite.load("CompressedImages/Magolor.png");
     enemyHitBox = new HitBox(pos.x, pos.y, enemyShipSprite.getWidth() * 0.6, enemyShipSprite.getHeight() * 0.50);
     
@@ -52,7 +52,7 @@ void NewBoss::draw() {
 
 
 void NewBoss::shoot() {
-    const int numBullets = 1; // Increase the number of bullets for a smoother spiral
+    const int numBullets = 2; // Increase the number of bullets for a smoother spiral
     //const float angleStep = 360.0 / numBullets; // Ensure a full circle is covered
 
     for (int i = 0; i < numBullets; ++i) {
@@ -62,13 +62,13 @@ void NewBoss::shoot() {
         // Create and initialize the bullet at the boss's position with the given angle
         // Note: The angle is directly used in the Projectiles constructor
         Projectiles bullet(shootingPoint, angle, false);
-        bullet.setSpeed(7);
+        bullet.setSpeed(9);
         bullet.setColors(ofColor::red, ofColor::orange); // Set desired colors
         enemyBullets.push_back(bullet);
     }   
 
     // Increment the shootAngleOffset for the next call to shoot() to continue the spiral
-    shootAngleOffset += 20.0; // Adjust this value for the desired spiral rotation speed
+    shootAngleOffset += 15.0; // Adjust this value for the desired spiral rotation speed
 
     // Optional: Reset shootAngleOffset to keep it within 0-360 degrees to avoid overflow
     if(shootAngleOffset >= 360.0) {

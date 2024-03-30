@@ -35,6 +35,7 @@ class Player{
        // === Public attributes ===
         int health;                         // Needed in public for ease of use and direct access
         float shield;
+        float ability;
         int shipOrientation;                // Orientation of the ship
         unordered_map<int, bool> keyMap;    // A Map is used to handle the keys pressed
         vector<Projectiles> bullets;        // List of bullets
@@ -45,7 +46,8 @@ class Player{
         bool hasBomb = false;
         bool bombedEnemy = false;
         bool bombedBoss = false;
-
+        bool usingAbility = false;          // to check if the player is using the ability
+        int timer = 0;                      // timer for ability
     // === Constructors ===
         Player();                                      // Default Constructor
         Player(int Xposition, int Yposition);         // Parametrized Constructor for the playerShip
@@ -58,6 +60,7 @@ class Player{
         ofImage getSprite(){return shipSprite;}
         ofImage forceShield;                // Force Shield
         ofImage bombImage;
+        ofImage abilitySprite;              // Ability Sprite
     /*
         Main method to update the playerShip. It handles the movement indirectly by calling processPressedKeys(), and updates the position.
         This is the brain of the class.
@@ -91,4 +94,7 @@ class Player{
 
     // For bomb deployment
         void DeployBomb();
+
+    // For Ability deployment
+        void UseAbility();
 };

@@ -102,6 +102,7 @@ void ShipBattle::draw() {
     // Draw UI elements
     healthBar(player->health, 100);
     shieldBar(player->shield, 100);
+    abilityBar(player->ability, 100); // Kirby's ability progression
 
     killSpreeTimer(this->killspreeTimer, 150);
     
@@ -189,12 +190,23 @@ void ShipBattle::healthBar(int currHealth, int maxHealth) {
 }
 
 void ShipBattle::shieldBar(int currShield, int maxShield){
-    indicatorFont.drawString("SHIELD", 10, 130);
+    indicatorFont.drawString("SHIELD [Q]", 10, 130);
     ofNoFill();
     ofDrawRectangle(10, 140, maxShield *2, 20);
     ofFill();
     ofSetColor(ofColor::blue);
     ofDrawRectangle(10, 140, currShield *2, 20);
+    ofSetColor(ofColor::white);
+}
+
+// Draws the ability gauge for Kirby's suck ability
+void ShipBattle::abilityBar(int currAbility, int maxAbility){
+    indicatorFont.drawString("ABILITY [R]", 10, 180);
+    ofNoFill();
+    ofDrawRectangle(10, 190, maxAbility *2, 20);
+    ofFill();
+    ofSetColor(ofColor::pink);
+    ofDrawRectangle(10, 190, currAbility *2, 20);
     ofSetColor(ofColor::white);
 }
 

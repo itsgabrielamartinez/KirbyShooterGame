@@ -6,9 +6,11 @@ Player::Player(int Xposition, int Yposition){
     pos.y = Yposition;
     health = 100;
     shield = 0;
+    ability = 0;
     velocity.set(0, 0);
     this->shipSprite.load("ShipModels/KirbyShip.png");
     this->forceShield.load("CompressedImages/ForceShield.png");
+    this->abilitySprite.load("ShipModels/KirbyAbility.png"); // for when the player uses ability
 
     this->shipOrientation = 0;
     accelerationAmount = 5.0; // Adjust the value as needed
@@ -37,7 +39,11 @@ void Player::draw() {
             if (ForceShieldOn){
                 this->forceShield.draw(-40, -40, 84, 84);
             }
-            this->shipSprite.draw(-35, -35, 70, 70); // size from 45 -> 60
+            // handles drawing the appropiate player sprite
+            if(this->usingAbility){
+                this->abilitySprite.draw(-35, -35, 120, 120);
+            } else { 
+                this->shipSprite.draw(-35, -35, 70, 70);} // size from 45 -> 70
                                 //  ^    ^  changed from -20 to -35 to fix offset
             ofPopMatrix();
 
@@ -68,6 +74,23 @@ void Player::update() {
             ForceShieldOn = false;  
         }
     }
+    //Ability hanlding to rotate the player around
+    if (usingAbility){
+        timer+=1;
+        if(timer < 65){
+            shipOrientation+=10;
+        } else {
+            shipOrientation+=16;
+        }
+        if (timer % 140 == 0){ // when timer 140 stop
+            usingAbility = false;
+            timer = 0;
+        }
+    }
+
+    if(this->ability < 100){ //
+        this->ability = this->ability + 0.03;
+    } 
 }
 
 void Player::shoot() { 
@@ -113,10 +136,11 @@ void Player::processPressedKeys() {
 
     if(keyMap['q']) movement('q'); //shield
     if(keyMap['e']) DeployBomb();
+    if(keyMap['r']) movement('r'); // ability
 
     if(keyMap[OF_KEY_SHIFT]) movement(OF_KEY_SHIFT); //sprint
 
-    if(keyMap[' ']) shoot();
+    if(keyMap[' '] && !usingAbility) shoot();
 
             
     if (!isMoving) {
@@ -139,11 +163,11 @@ void Player::movement(char keyPressed) {
         maxSpeed = 10; // Es el doble del maxSpeed que es 5. 
     }
 
-    if (keyPressed == 'w') {
+    if (keyPressed == 'w' && !usingAbility) {
         // Apply acceleration in the direction of the ship's orientation
         acceleration.set(cos(ofDegToRad(shipOrientation)) * accelerationAmount, sin(ofDegToRad(shipOrientation)) * accelerationAmount);
         }
-    if (keyPressed == 's') {
+    if (keyPressed == 's' && !usingAbility) {
         // Apply acceleration in the opposite direction of the ship's orientation
         acceleration.set(-cos(ofDegToRad(shipOrientation)) * accelerationAmount, -sin(ofDegToRad(shipOrientation)) * accelerationAmount);
         }
@@ -151,17 +175,20 @@ void Player::movement(char keyPressed) {
     // Apply force to velocity
     velocity += acceleration;
         
-    if (keyPressed == 'a') {
+    if (keyPressed == 'a' && !usingAbility) {
         // Rotate the ship counterclockwise
         shipOrientation -= rotationSpeed;
         }
-    if (keyPressed == 'd') {
+    if (keyPressed == 'd' && !usingAbility) {
         // Rotate the ship clockwise
         shipOrientation += rotationSpeed;
         }
 
     if (keyPressed == 'q' && shield == 100){
         ForceShieldOn = true;
+    }
+    if (keyPressed == 'r' && ability >= 100){
+         UseAbility();
     }
 
 }
@@ -180,4 +207,13 @@ void Player::DeployBomb(){
         this->bombedBoss = true; //damages boss
         this->hasBomb = false;   
     }
+}
+
+void Player::UseAbility(){
+        usingAbility = true;
+        SoundManager::playSong("KirbyAbility", false);
+
+        // Kirby in the middle (Not Recommended Since it kills you when last boss spawns)
+        /* pos.x = ofGetWindowWidth()/2;
+        pos.y = ofGetWindowHeight()/2;*/
 }
