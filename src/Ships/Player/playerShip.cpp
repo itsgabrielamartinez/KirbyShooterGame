@@ -88,6 +88,7 @@ void Player::update() {
             for (int angle = 0; angle < 360; angle += 10) {
             Projectiles spitOut = Projectiles(ofPoint(this->pos.x, this->pos.y), angle, damage, upgraded);
             this->bullets.push_back(spitOut);
+            this->ability = 0;
             }
         }
     }
