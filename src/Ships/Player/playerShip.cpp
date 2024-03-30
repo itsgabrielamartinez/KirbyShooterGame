@@ -85,6 +85,10 @@ void Player::update() {
         if (timer % 140 == 0){ // when timer 140 stop
             usingAbility = false;
             timer = 0;
+            for (int angle = 0; angle < 360; angle += 10) {
+            Projectiles spitOut = Projectiles(ofPoint(this->pos.x, this->pos.y), angle, damage, upgraded);
+            this->bullets.push_back(spitOut);
+            }
         }
     }
 
