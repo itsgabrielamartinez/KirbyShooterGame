@@ -2,7 +2,7 @@
 
 EnemyCruiser::EnemyCruiser(int xpos, int ypos) : EnemyShip(xpos, ypos, 1.0, 10, 50) {
     amIBoss = false;
-    enemyShipSprite.load("CompressedImages/EnemyCruiser-min.png");
+    enemyShipSprite.load("ShipModels/WadleDee.png");
     enemyHitBox = new HitBox(pos, enemyShipSprite.getWidth() * 0.03, enemyShipSprite.getHeight() * 0.03);
 }
 
@@ -46,5 +46,7 @@ void EnemyCruiser::shoot() {
         Projectiles p = Projectiles(pos, shipOrientation + 90, 3);
         p.setColors(ofColor::red, ofColor::orange);
         enemyBullets.push_back(p);
-        SoundManager::playSong("bulletSound", false);
+        SoundManager::setVolume("bulletSound", 0.7);
+        SoundManager::playSong("bulletSound", false);   
+
 }

@@ -59,6 +59,7 @@ void ShipBattle::update() {
         if (lives_count == 0){          //If player ran out of lives
             this->setNextState("GameOverState");
             SoundManager::stopSong("battle");
+            SoundManager::playSong("KirbyDie", false);
             if(EnemyManager::getSpawningBossType() != ""){
                 SoundManager::stopSong(EnemyManager::getSpawningBossType());
             }
@@ -136,6 +137,7 @@ void ShipBattle::keyPressed(int key) {
 
 
     if(key == OF_KEY_BACKSPACE){ // Sends tou back to menu 
+        SoundManager::stopSong("battle");
         this->setNextState("IntroState");
         this->setFinished(true);
     }

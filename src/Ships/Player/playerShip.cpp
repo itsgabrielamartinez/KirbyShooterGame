@@ -6,7 +6,7 @@ Player::Player(int Xposition, int Yposition){
     pos.y = Yposition;
     health = 100;
     shield = 0;
-    ability = 0;
+    ability = 100;
     velocity.set(0, 0);
     this->shipSprite.load("ShipModels/KirbyShip.png");
     this->forceShield.load("CompressedImages/ForceShield.png");
@@ -41,7 +41,7 @@ void Player::draw() {
             }
             // handles drawing the appropiate player sprite
             if(this->usingAbility){
-                this->abilitySprite.draw(-35, -35, 120, 120);
+                this->abilitySprite.draw(-60, -60, 120, 120);
             } else { 
                 this->shipSprite.draw(-35, -35, 70, 70);} // size from 45 -> 70
                                 //  ^    ^  changed from -20 to -35 to fix offset
@@ -85,6 +85,8 @@ void Player::update() {
         if (timer % 140 == 0){ // when timer 140 stop
             usingAbility = false;
             timer = 0;
+            SoundManager::playSong("KirbyShoot", false);
+            SoundManager::setVolume("KirbyShoot", 200);
             for (int angle = 0; angle < 360; angle += 10) {
             Projectiles spitOut = Projectiles(ofPoint(this->pos.x, this->pos.y), angle, damage, upgraded);
             this->bullets.push_back(spitOut);
@@ -216,7 +218,9 @@ void Player::DeployBomb(){
 
 void Player::UseAbility(){
         usingAbility = true;
+        SoundManager::setVolume("KirbyAbility", 200);
         SoundManager::playSong("KirbyAbility", false);
+        
 
         // Kirby in the middle (Not Recommended Since it kills you when last boss spawns)
         /* pos.x = ofGetWindowWidth()/2;

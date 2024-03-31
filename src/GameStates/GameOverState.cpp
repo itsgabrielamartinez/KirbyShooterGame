@@ -21,7 +21,6 @@ void GameOverState::update() {
     }
 
     if(buttons[1]->wasPressed()) {
-        SoundManager::stopSong("intro");
         this->setNextState("IntroState");    //Button for returning to main menu
         this->setFinished(true);
     }

@@ -13,16 +13,18 @@ void ofApp::setup(){
         add the name of the song and the path to it using the SoundManager::loadSong function as shown below.
     */
 
-    SoundManager::loadSong("intro", "Sounds/Great_Void_Sea_Battle.mp3");
-    SoundManager::loadSong("battle", "Sounds/Clashing_Waves.mp3");
+    SoundManager::loadSong("intro", "Sounds/MenuTheme.mp3");
+    SoundManager::loadSong("battle", "Sounds/BattleTheme.mp3");
     SoundManager::loadSong("shipDestroyed", "Sounds/shipExplosion.wav");
-    SoundManager::loadSong("ORT Xibalba", "Sounds/ORT_Xibalba.mp3");
-    SoundManager::loadSong("Galactica Supercell ORT", "Sounds/ORT_UFO.mp3");
+    SoundManager::loadSong("ORT Xibalba", "Sounds/MetaKnightTheme.mp3");
+    SoundManager::loadSong("Galactica Supercell ORT", "Sounds/KingDededeTheme.mp3");
+    SoundManager::loadSong("New Boss", "Sounds/MagolorTheme.mp3");
     SoundManager::loadSong("button", "Sounds/buttonInteract.mp3");
     SoundManager::loadSong("bulletSound", "Sounds/shootingSound.mp3");
     SoundManager::loadSong("Beam", "Sounds/Laser_Beam.mp3");
-    SoundManager::loadSong("KirbyAbility", "Sounds/KirbyInhale.mp3"); // sound Kirby makes when usong ability
-
+    SoundManager::loadSong("KirbyAbility", "Sounds/KirbyInhale.mp3"); // sound Kirby makes when using ability
+    SoundManager::loadSong("KirbyShoot", "Sounds/KirbyAbility.mp3"); // sound Kirby makes when finishing ability
+    SoundManager::loadSong("KirbyDie", "Sounds/KirbyLoss.mp3");
 //States
     intro = new IntroState();
     battle = new ShipBattle();
@@ -32,7 +34,11 @@ void ofApp::setup(){
     
     currentState = intro; // Setting the starting state
     SoundManager::playSong("intro", false);
-    
+
+    //Volumes
+    SoundManager::setVolume("intro", 0.5);
+    SoundManager::setVolume("bulletsound", 0.7);
+    SoundManager::setVolume("shipDestroyed", 0.7);
     ofSetLogLevel(OF_LOG_VERBOSE);
 }
 
@@ -45,6 +51,7 @@ void ofApp::update(){
     if(currentState->hasFinished()){
         if(currentState->getNextState() == "IntroState") {
             SoundManager::playSong("intro", true);
+            SoundManager::setVolume("intro", 0.5);
             EnemyManager::cleanUp(); //elimina los enemies para que no aparezcan cuando el jugador respawns
             battle= new ShipBattle(); //creates a new player each time it enters the battle
             currentState = intro;    
@@ -52,13 +59,13 @@ void ofApp::update(){
         
         else if(currentState->getNextState() == "BattleState"){
             SoundManager::playSong("battle", true);
+            SoundManager::setVolume("battle", 0.7);
             EnemyManager::cleanUp();
             battle= new ShipBattle();
             currentState = battle;
         }
 
         else if(currentState->getNextState() == "GameOverState") {
-            SoundManager::playSong("intro", true);
             currentState = gameOver;
         }
         currentState->reset();

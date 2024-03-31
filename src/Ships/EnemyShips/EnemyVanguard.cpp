@@ -3,7 +3,7 @@
 
 EnemyVanguard::EnemyVanguard(int xpos, int ypos) : EnemyShip(xpos, ypos, 3.5, 10, 75) {
     amIBoss = false;
-    enemyShipSprite.load("ShipModels/EnemyVanguard.png");
+    enemyShipSprite.load("ShipModels/BandanaDee.png");
     enemyShipSprite.rotate90(2);
     enemyHitBox = new HitBox(pos, enemyShipSprite.getWidth() * 0.1, enemyShipSprite.getHeight() * 0.1);
 }
@@ -45,5 +45,6 @@ void EnemyVanguard::shoot() {
     Projectiles p = Projectiles(pos, shipOrientation + 90, 3);
     p.setColors(ofColor::red, ofColor::orange);
     enemyBullets.push_back(p);
+     SoundManager::setVolume("bulletSound", 0.7);
     SoundManager::playSong("bulletSound", false);
 }

@@ -2,7 +2,7 @@
 
 EnemyWarship::EnemyWarship(int xpos, int ypos) : EnemyShip(xpos, ypos, 0.5, 20, 80){ //has slower speed
     amIBoss = false;                                                     // ^ increased HP from 10 -> 20
-    enemyShipSprite.load("CompressedImages/newEnemy-min.png");
+    enemyShipSprite.load("ShipModels/BomberShip.png");
     enemyHitBox = new HitBox(pos, 68, 68);
 }
 
@@ -48,6 +48,7 @@ void EnemyWarship::shoot() {
     p2.setColors(ofColor::red, ofColor::orange);
     enemyBullets.push_back(p);
     enemyBullets.push_back(p2);
+     SoundManager::setVolume("bulletSound", 0.7);
     SoundManager::playSong("bulletSound", false);
         
 }

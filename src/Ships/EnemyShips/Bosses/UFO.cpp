@@ -103,6 +103,7 @@ void UFO::shoot() {
         Projectiles bullet(ofPoint(shootingPoint.x, shootingPoint.y), angle, 0);
         bullet.setColors(ofColor::red, ofColor::orange); // Set desired colors
         enemyBullets.push_back(bullet);
+        SoundManager::setVolume("bulletSound", 0.7);
         SoundManager::playSong("bulletSound", false);
     }
 
