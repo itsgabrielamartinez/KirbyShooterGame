@@ -4,7 +4,7 @@
 
 // Section for enemy types
 #include "WaddleDee.h"
-#include "EnemyVanguard.h"
+#include "BandanaDee.h"
 #include "EnemyWarship.h"
 
 // Section for Bosses

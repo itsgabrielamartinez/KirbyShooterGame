@@ -1,14 +1,14 @@
-#include "EnemyVanguard.h"
+#include "BandanaDee.h"
 
 
-EnemyVanguard::EnemyVanguard(int xpos, int ypos) : EnemyShip(xpos, ypos, 3.5, 10, 75) {
+BandanaDee::BandanaDee(int xpos, int ypos) : EnemyShip(xpos, ypos, 3.5, 10, 75) {
     amIBoss = false;
     enemyShipSprite.load("ShipModels/BandanaDee.png");
     enemyShipSprite.rotate90(2);
     enemyHitBox = new HitBox(pos, enemyShipSprite.getWidth() * 0.1, enemyShipSprite.getHeight() * 0.1);
 }
 
-void EnemyVanguard::update(const ofPoint& playerPos) {
+void BandanaDee::update(const ofPoint& playerPos) {
     // Calculate the angle to the player
         ofVec2f toPlayer = playerPos - pos;
         float angleToPlayer = ofRadToDeg(-atan2(toPlayer.x, toPlayer.y));
@@ -28,7 +28,7 @@ void EnemyVanguard::update(const ofPoint& playerPos) {
         }
 }
 
-void EnemyVanguard::draw() {
+void BandanaDee::draw() {
     ofPushMatrix();
     ofTranslate(pos.x, pos.y);
     ofRotateDeg(shipOrientation);
@@ -40,7 +40,7 @@ void EnemyVanguard::draw() {
     }
 }
 
-void EnemyVanguard::shoot() {
+void BandanaDee::shoot() {
     // Create a new projectile and add it to the list of bullets
     Projectiles p = Projectiles(pos, shipOrientation + 90, 4);
     p.setColors(ofColor::red, ofColor::orange);

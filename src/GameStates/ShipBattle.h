@@ -3,7 +3,7 @@
 #include "EnemyManager.h"
 #include "enemy.h"
 #include "WaddleDee.h"
-#include "EnemyVanguard.h"
+#include "BandanaDee.h"
 #include "KingDedede.h"
 #include "MetaKnight.h"
 #include "Magolor.h"

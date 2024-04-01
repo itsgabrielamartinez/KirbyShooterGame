@@ -311,7 +311,7 @@ void EnemyManager::spawnEnemy(Player* player){
             enemyList.push_back(make_unique<EnemyWarship>(spawnLocation.x, spawnLocation.y));
         } 
         if (currentScore > 1500) { 
-            enemyList.push_back(make_unique<EnemyVanguard>(spawnLocation.x, spawnLocation.y));
+            enemyList.push_back(make_unique<BandanaDee>(spawnLocation.x, spawnLocation.y));
         }
         if(currentScore >= 0) {
             enemyList.push_back(make_unique<WaddleDee>(spawnLocation.x, spawnLocation.y));
