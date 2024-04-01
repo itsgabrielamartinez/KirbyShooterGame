@@ -2,7 +2,7 @@
 #include "State.h"
 #include "EnemyManager.h"
 #include "enemy.h"
-#include "EnemyCruiser.h"
+#include "WaddleDee.h"
 #include "EnemyVanguard.h"
 #include "KingDedede.h"
 #include "MetaKnight.h"

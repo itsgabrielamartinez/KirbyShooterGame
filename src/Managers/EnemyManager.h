@@ -3,7 +3,7 @@
 #include "playerShip.h"
 
 // Section for enemy types
-#include "EnemyCruiser.h"
+#include "WaddleDee.h"
 #include "EnemyVanguard.h"
 #include "EnemyWarship.h"
 

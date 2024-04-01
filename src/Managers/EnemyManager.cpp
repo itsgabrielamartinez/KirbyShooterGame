@@ -314,7 +314,7 @@ void EnemyManager::spawnEnemy(Player* player){
             enemyList.push_back(make_unique<EnemyVanguard>(spawnLocation.x, spawnLocation.y));
         }
         if(currentScore >= 0) {
-            enemyList.push_back(make_unique<EnemyCruiser>(spawnLocation.x, spawnLocation.y));
+            enemyList.push_back(make_unique<WaddleDee>(spawnLocation.x, spawnLocation.y));
         }
         enemySpawnTimer = 0; // Reset timer after spawning
     }

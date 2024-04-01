@@ -1,13 +1,13 @@
-#include "EnemyCruiser.h"
+#include "WaddleDee.h"
 
-EnemyCruiser::EnemyCruiser(int xpos, int ypos) : EnemyShip(xpos, ypos, 1.0, 10, 50) {
+WaddleDee::WaddleDee(int xpos, int ypos) : EnemyShip(xpos, ypos, 1.0, 10, 50) {
     amIBoss = false;
-    enemyShipSprite.load("ShipModels/WadleDee.png");
+    enemyShipSprite.load("ShipModels/WaddleDee.png");
     enemyHitBox = new HitBox(pos, enemyShipSprite.getWidth() * 0.03, enemyShipSprite.getHeight() * 0.03);
 }
 
 
-void EnemyCruiser::update(const ofPoint& playerPos) {
+void WaddleDee::update(const ofPoint& playerPos) {
     // Calculate the angle to the player
         ofVec2f toPlayer = playerPos - pos;
         float angleToPlayer = ofRadToDeg(-atan2(toPlayer.x, toPlayer.y));
@@ -28,7 +28,7 @@ void EnemyCruiser::update(const ofPoint& playerPos) {
 }
 
 
-void EnemyCruiser::draw() {
+void WaddleDee::draw() {
     ofPushMatrix();
     ofTranslate(pos.x, pos.y);
     ofRotateDeg(shipOrientation);
@@ -41,7 +41,7 @@ void EnemyCruiser::draw() {
 }
 
 
-void EnemyCruiser::shoot() {
+void WaddleDee::shoot() {
     // Create a new projectile and add it to the list of bullets
         Projectiles p = Projectiles(pos, shipOrientation + 90, 4);
         p.setColors(ofColor::red, ofColor::orange);
