@@ -17,7 +17,7 @@ MetaKnight::MetaKnight(int xpos, int ypos, string name) : Boss(xpos, ypos, 0.5, 
 
 void MetaKnight::update(const ofPoint& playerPos) {
     
-    shootingPoint.x = (pos.x + enemyHitBox->box.getWidth() / 2) - 35;
+    shootingPoint.x = (pos.x + enemyHitBox->box.getWidth() / 2);
     shootingPoint.y = pos.y + enemyHitBox->box.getHeight() /2;
     leftTriangleEdge.x = pos.x;
     leftTriangleEdge.y = pos.y + enemyShipSprite.getHeight() * 2;
@@ -50,7 +50,7 @@ void MetaKnight::update(const ofPoint& playerPos) {
         moveLeft = true;
     }
 
-    this->enemyHitBox->box.setPosition(pos.x - 30, pos.y - 15);
+    this->enemyHitBox->box.setPosition(pos.x, pos.y);
 
     if(enemyBullets.size() > 0) {
         // Update bullets
@@ -67,7 +67,7 @@ void MetaKnight::draw() {
     ofPushMatrix();
     ofTranslate(pos.x, pos.y);
     // ofRotateDeg(shipOrientation);   
-    enemyShipSprite.draw(-32, -32, 400, 150);
+    enemyShipSprite.draw(-32, -32, 200, 150);
     ofPopMatrix();
     
     if(showHitboxes){
