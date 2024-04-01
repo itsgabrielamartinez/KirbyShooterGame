@@ -8,9 +8,9 @@
 #include "EnemyWarship.h"
 
 // Section for Bosses
-#include "ORT.h"
-#include "UFO.h"
-#include "NewBoss.h"
+#include "KingDedede.h"
+#include "MetaKnight.h"
+#include "Magolor.h"
 
 class EnemyManager {
     //==================== Utility Functions and Variables ====================
@@ -46,9 +46,9 @@ class EnemyManager {
         static string whichBoss;
         static int bossWarningTimer;
         static bool bossIsActive;
-        static bool ufoSeen;
-        static bool ortSeen;
-        static bool newbossSeen;
+        static bool metaKnightSeen;
+        static bool dededeSeen;
+        static bool magolorSeen;
 
 
     public:

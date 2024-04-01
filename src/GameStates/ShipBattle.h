@@ -4,8 +4,9 @@
 #include "enemy.h"
 #include "EnemyCruiser.h"
 #include "EnemyVanguard.h"
-#include "ORT.h"
-#include "UFO.h"
+#include "KingDedede.h"
+#include "MetaKnight.h"
+#include "Magolor.h"
 #include "playerShip.h"
 
 /*

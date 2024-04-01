@@ -27,5 +27,4 @@ If a partner has no commits in the repositories, they'll will receive a 0.
 ## Student Notes
 If you have any notes to add for your TA about the project specs or creative additions, you may do so in this section of the README:
 
-+ Created a Kirby in a Ship sprite
-+ Created a star bullet sprite
++ New ability! Use 'R' when the ability bar is full and Kirby will spin around consuming everything around him and spit it out as star bullets. The player is not allowed to move or shoot during this phase. Beware! The player can still take bullet damage from enemies, but they will earn health per consumed enemy.

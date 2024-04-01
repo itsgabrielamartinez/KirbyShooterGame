@@ -1,7 +1,7 @@
-#include "UFO.h"
+#include "MetaKnight.h"
 
 
-UFO::UFO(int xpos, int ypos, string name) : Boss(xpos, ypos, 0.5, 500, name) {
+MetaKnight::MetaKnight(int xpos, int ypos, string name) : Boss(xpos, ypos, 0.5, 500, name) {
     enemyShipSprite.load("ShipModels/MetaKnight.png");
     enemyHitBox = new HitBox(pos.x - 10, pos.y, enemyShipSprite.getWidth() * 0.60, enemyShipSprite.getHeight() * 0.5);
 
@@ -15,7 +15,7 @@ UFO::UFO(int xpos, int ypos, string name) : Boss(xpos, ypos, 0.5, 500, name) {
 
 }
 
-void UFO::update(const ofPoint& playerPos) {
+void MetaKnight::update(const ofPoint& playerPos) {
     
     shootingPoint.x = (pos.x + enemyHitBox->box.getWidth() / 2) - 35;
     shootingPoint.y = pos.y + enemyHitBox->box.getHeight() /2;
@@ -31,20 +31,20 @@ void UFO::update(const ofPoint& playerPos) {
     
 // =============== Section for movement ===============
 
-    // Move UFO
+    // Move MetaKnight
         if(moveRight) pos.x += 5 * speed;
 
         if(moveLeft) pos.x -= 5 * speed;
 
-    // Check if UFO is at the left edge, change direction to move right
+    // Check if MetaKnight is at the left edge, change direction to move right
     if (pos.x <= 0) {
         // ofLogToConsole();
-        // ofLogNotice("UFO") << "Changed Position due to " << pos.x << " - " << enemyShipSprite.getWidth() << " = " << pos.x - enemyShipSprite.getWidth() * 3/4;
+        // ofLogNotice("MetaKnight") << "Changed Position due to " << pos.x << " - " << enemyShipSprite.getWidth() << " = " << pos.x - enemyShipSprite.getWidth() * 3/4;
         moveRight = true;
         moveLeft = false;
     }
 
-    // Check if UFO is at the right edge, change direction to move left
+    // Check if MetaKnight is at the right edge, change direction to move left
     if (pos.x + enemyShipSprite.getWidth() / 2 >= ofGetWidth() && moveRight) {
         moveRight = false;
         moveLeft = true;
@@ -63,7 +63,7 @@ void UFO::update(const ofPoint& playerPos) {
 
 
 
-void UFO::draw() {
+void MetaKnight::draw() {
     ofPushMatrix();
     ofTranslate(pos.x, pos.y);
     // ofRotateDeg(shipOrientation);   
@@ -76,7 +76,7 @@ void UFO::draw() {
     
     showBossHealth(); 
     
-    // Draw lines from the UFO to the left and right edges
+    // Draw lines from the MetaKnight to the left and right edges
         // ofSetLineWidth(2); // Set line width for visibility
         // ofSetColor(ofColor::red); // Set line color to red for visibility
         // ofDrawLine(shootingPoint, leftTriangleEdge);
@@ -85,7 +85,7 @@ void UFO::draw() {
 
 }
 
-void UFO::shoot() {
+void MetaKnight::shoot() {
     const int numBullets = 5;
     auto vectorToLeftEdge = ofVec2f(leftTriangleEdge.x - shootingPoint.x, leftTriangleEdge.y - shootingPoint.y);
     auto vectorToRightEdge = ofVec2f(rightTriangleEdge.x - shootingPoint.x, rightTriangleEdge.y - shootingPoint.y);

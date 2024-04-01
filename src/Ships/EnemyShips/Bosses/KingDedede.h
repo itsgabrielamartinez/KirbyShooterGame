@@ -2,7 +2,7 @@
 #include "Boss.h"
 
 
-class ORT : public Boss {
+class Dedede : public Boss {
     private:
         float shootAngleOffset = 0.0; // Keep track of the shooting angle offset for the spiral pattern
         ofPoint shootingPoint;
@@ -12,7 +12,7 @@ class ORT : public Boss {
         int switchPosTimer;
 
     public:
-        ORT(int xpos, int ypos, string name);
+        Dedede(int xpos, int ypos, string name);
         void update(const ofPoint& playerPos) override;
         void draw() override;
         void shoot() override;

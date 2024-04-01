@@ -1,6 +1,6 @@
-#include "NewBoss.h"
+#include "Magolor.h"
 
-NewBoss::NewBoss(int xpos, int ypos, string name) : Boss(xpos, ypos,0.5, 950, name) {
+Magolor::Magolor(int xpos, int ypos, string name) : Boss(xpos, ypos,0.5, 950, name) {
     enemyShipSprite.load("CompressedImages/Magolor.png");
     enemyHitBox = new HitBox(pos.x, pos.y, enemyShipSprite.getWidth() * 0.6, enemyShipSprite.getHeight() * 0.50);
     
@@ -12,7 +12,7 @@ NewBoss::NewBoss(int xpos, int ypos, string name) : Boss(xpos, ypos,0.5, 950, na
 
 }
     
-void NewBoss::update(const ofPoint& playerPos) {
+void Magolor::update(const ofPoint& playerPos) {
     // pos.x += speed;
     enemyHitBox->box.setPosition(pos.x, pos.y);   // Update the hitbox to follow the boss
     shootingPoint = ofPoint(pos.x + 55, pos.y + 50);   // Update the shooting point
@@ -35,7 +35,7 @@ void NewBoss::update(const ofPoint& playerPos) {
 
 }
 
-void NewBoss::draw() {
+void Magolor::draw() {
     ofPushMatrix();
     //ofTranslate(pos.x, pos.y);
     // ofRotateDeg(shipOrientation);
@@ -51,7 +51,7 @@ void NewBoss::draw() {
 }
 
 
-void NewBoss::shoot() {
+void Magolor::shoot() {
     const int numBullets = 2; // Increase the number of bullets for a smoother spiral
     //const float angleStep = 360.0 / numBullets; // Ensure a full circle is covered
 

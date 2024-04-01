@@ -7,9 +7,9 @@
     bool EnemyManager::bossIsSpawning = false;
     bool EnemyManager::bossIsActive = false;
 
-    bool EnemyManager::ufoSeen = false;
-    bool EnemyManager::ortSeen = false;
-    bool EnemyManager::newbossSeen = false;
+    bool EnemyManager::metaKnightSeen = false;
+    bool EnemyManager::dededeSeen = false;
+    bool EnemyManager::magolorSeen = false;
 
     string EnemyManager::whichBoss = "";
     int EnemyManager::bossWarningTimer = 0;
@@ -289,20 +289,20 @@ void EnemyManager::spawnEnemy(Player* player){
 
         // Check if it's time to spawn a boss
         if (!bossIsActive) { // Ensure no boss is currently active before spawning another
-            if (currentScore > 75000 && !newbossSeen && ortSeen && ufoSeen) {
-                //Spawn new boss
-                initiateBossSpawn("New Boss"); // string se pasa a whichboss
-                newbossSeen = true; 
+            if (currentScore > 75000 && !magolorSeen && dededeSeen && metaKnightSeen) {
+                //Spawn magolor
+                initiateBossSpawn("Magolor"); // string se pasa a whichboss
+                magolorSeen = true; 
             }
-            else if (currentScore > 50000 && !ortSeen && ufoSeen) {
-                // Spawn ORT Xibalba
-                initiateBossSpawn("ORT Xibalba");
-                ortSeen = true; // Prevent multiple spawns
+            else if (currentScore > 50000 && !dededeSeen && metaKnightSeen) {
+                // Spawn King Dedede
+                initiateBossSpawn("King Dedede");
+                dededeSeen = true; // Prevent multiple spawns
             }
-            else if (currentScore > 10000 && !ufoSeen){
-                // Spawn UFO ORT
-                initiateBossSpawn("Galactica Supercell ORT");
-                ufoSeen = true; // Prevent multiple spawns
+            else if (currentScore > 10000 && !metaKnightSeen){
+                // Spawn MetaKnight
+                initiateBossSpawn("Meta Knight");
+                metaKnightSeen = true; // Prevent multiple spawns
             }
         }
 
@@ -346,19 +346,19 @@ void EnemyManager::initiateBossSpawn(string bossType) {
 
 void EnemyManager::spawnBoss(const string& bossType) {
     // Based on bossType, spawn the actual boss
-    if (bossType == "ORT Xibalba") {
-        ortSeen = true;   
-        auto boss = make_unique<ORT>(0, ofGetHeight()/2 -50, "King Dedede");
+    if (bossType == "King Dedede") {
+        dededeSeen = true;   
+        auto boss = make_unique<Dedede>(0, ofGetHeight()/2 -50, "King Dedede");
         bossList.push_back(move(boss));
     } 
-    else if (bossType == "Galactica Supercell ORT") {
-        ufoSeen = true;
-        auto boss = make_unique<UFO>(ofGetWidth()/2, 20, "Meta Knight");
+    else if (bossType == "Meta Knight") {
+        metaKnightSeen = true;
+        auto boss = make_unique<MetaKnight>(ofGetWidth()/2, 20, "Meta Knight");
         bossList.push_back(move(boss));
     }
-    else if (bossType == "New Boss") {
-        newbossSeen = true;
-        auto boss = make_unique<NewBoss>(ofGetWidth()/2, ofGetHeight()/2, "Magalor");
+    else if (bossType == "Magolor") {
+        magolorSeen = true;
+        auto boss = make_unique<Magolor>(ofGetWidth()/2, ofGetHeight()/2, "Magalor");
         bossList.push_back(move(boss));
     }
     // Reset the spawn timer and clear boss spawning flags
@@ -377,9 +377,9 @@ int EnemyManager::whichSpawnInterval(int playerScore) {
     // Simplified example, adjust intervals as needed
     if (playerScore < 5000) return 50; // Decrease spawn interval for low scores
     if (playerScore < 1000) return 70; // Moderate spawn interval for medium scores
-    if (!bossIsActive && ortSeen) return 100; 
-    if (!bossIsActive && ufoSeen) return 130; 
-    if (!bossIsActive && newbossSeen) return 160;;
+    if (!bossIsActive && dededeSeen) return 100; 
+    if (!bossIsActive && metaKnightSeen) return 130; 
+    if (!bossIsActive && magolorSeen) return 160;;
     if (bossIsActive) return 200; // Increase spawn interval when a boss is active
  
     return 250; // Default spawn interval for high scores or when a boss is likely
@@ -388,8 +388,9 @@ int EnemyManager::whichSpawnInterval(int playerScore) {
 void EnemyManager::cleanUp() {
     enemyList.clear();
     bossList.clear();
-    ufoSeen = false;
-    ortSeen = false;
+    metaKnightSeen = false;
+    dededeSeen = false;
+    magolorSeen = false;
     bossHasDied();
 }
 

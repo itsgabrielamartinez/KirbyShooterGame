@@ -16,9 +16,9 @@ void ofApp::setup(){
     SoundManager::loadSong("intro", "Sounds/MenuTheme.mp3");
     SoundManager::loadSong("battle", "Sounds/BattleTheme.mp3");
     SoundManager::loadSong("shipDestroyed", "Sounds/shipExplosion.wav");
-    SoundManager::loadSong("ORT Xibalba", "Sounds/MetaKnightTheme.mp3");
-    SoundManager::loadSong("Galactica Supercell ORT", "Sounds/KingDededeTheme.mp3");
-    SoundManager::loadSong("New Boss", "Sounds/MagolorTheme.mp3");
+    SoundManager::loadSong("Meta Knight", "Sounds/MetaKnightTheme.mp3");
+    SoundManager::loadSong("King Dedede", "Sounds/KingDededeTheme.mp3");
+    SoundManager::loadSong("Magolor", "Sounds/MagolorTheme.mp3");
     SoundManager::loadSong("button", "Sounds/buttonInteract.mp3");
     SoundManager::loadSong("bulletSound", "Sounds/shootingSound.mp3");
     SoundManager::loadSong("Beam", "Sounds/Laser_Beam.mp3");
@@ -40,7 +40,7 @@ void ofApp::setup(){
     SoundManager::setVolume("bulletsound", 0.7);
     SoundManager::setVolume("shipDestroyed", 0.7);
     ofSetLogLevel(OF_LOG_VERBOSE);
-    
+
     Projectiles::setup(); // To load the projectiles images only once to avoid lag
 }
 

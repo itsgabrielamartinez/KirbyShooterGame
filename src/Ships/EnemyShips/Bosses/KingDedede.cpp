@@ -1,6 +1,6 @@
-#include "ORT.h"
+#include "KingDedede.h"
 
-ORT::ORT(int xpos, int ypos, string name) : Boss(xpos, ypos,0.5, 750, name) {
+Dedede::Dedede(int xpos, int ypos, string name) : Boss(xpos, ypos,0.5, 750, name) {
     enemyShipSprite.load("ShipModels/KingDeDeDe.png");
     enemyHitBox = new HitBox(pos.x, pos.y - 30, enemyShipSprite.getWidth() * 0.05, enemyShipSprite.getHeight() * 0.075);
     
@@ -22,7 +22,7 @@ ORT::ORT(int xpos, int ypos, string name) : Boss(xpos, ypos,0.5, 750, name) {
 
 }
     
-void ORT::update(const ofPoint& playerPos) {
+void Dedede::update(const ofPoint& playerPos) {
     // pos.x += speed;
     enemyHitBox->box.setPosition(pos.x + 10, pos.y - 30);   // Update the hitbox to follow the boss
     shootingPoint = ofPoint(pos.x + enemyHitBox->box.getWidth(), pos.y + enemyHitBox->box.getHeight() / 2);   // Update the shooting point
@@ -38,7 +38,7 @@ void ORT::update(const ofPoint& playerPos) {
 
 
 
-    // Check if ORT is out of the screen, reset position if necessary
+    // Check if Dedede is out of the screen, reset position if necessary
     // if (pos.x > ofGetWidth()) {
     //     pos.x = 0;
     // }
@@ -60,7 +60,7 @@ void ORT::update(const ofPoint& playerPos) {
 
 }
 
-void ORT::draw() {
+void Dedede::draw() {
     ofPushMatrix();
     ofTranslate(pos.x, pos.y);
     // ofRotateDeg(shipOrientation);
@@ -76,7 +76,7 @@ void ORT::draw() {
 }
 
 
-void ORT::shoot() {
+void Dedede::shoot() {
     const int numBullets = 30; // Increase the number of bullets for a smoother spiral
     const float angleStep = 360.0 / numBullets; // Ensure a full circle is covered
 
