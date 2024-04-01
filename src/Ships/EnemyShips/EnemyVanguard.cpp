@@ -42,7 +42,7 @@ void EnemyVanguard::draw() {
 
 void EnemyVanguard::shoot() {
     // Create a new projectile and add it to the list of bullets
-    Projectiles p = Projectiles(pos, shipOrientation + 90, 3);
+    Projectiles p = Projectiles(pos, shipOrientation + 90, 4);
     p.setColors(ofColor::red, ofColor::orange);
     enemyBullets.push_back(p);
      SoundManager::setVolume("bulletSound", 0.7);

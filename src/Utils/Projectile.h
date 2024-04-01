@@ -17,9 +17,10 @@ class Projectiles {
         int speed;                  // The speed at which the projectile moves
         float angle;                // The angle of the projectile's trajectory
         int damage;                 // The damage the projectile can inflict
-        ofImage MetaBullet;             
-        ofImage PlayerBullet;
-        ofImage UpgradedBullet;
+        static ofImage PlayerBullet;
+        static ofImage MetaBullet;
+        static ofImage UpgradedBullet;
+        static ofImage DededeBullet;
         
     public:
         ofPoint position;           // The current position of the projectile
@@ -30,6 +31,7 @@ class Projectiles {
          0 = Meta Knight  (TEMPORARILY USED BY ALL BOSSES)
          1 = player
          2 = upgraded player
+         3 = King Dedede
         */
         // Constructors
         Projectiles(ofPoint p, float angle, int ShooterIs);            // Constructor to initialize a projectile with position and angle
@@ -45,4 +47,6 @@ class Projectiles {
         void draw();                                    // Draws the projectile on the screen
         void markForDeletion();                         // Marks the projectile for deletion
         bool bulletIsOutOfBounds();                     // Checks if the projectile is out of the screen bounds
+        static void setup();                            // to load the images ONCE
+        
 };
