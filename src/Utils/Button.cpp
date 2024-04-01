@@ -9,7 +9,7 @@ Button::Button(int xPos, int yPos, int width, int height, string imagePath, stri
     this->textToDisplay = text;
     this->pressed = false;
 
-    font.load("Fonts/Orbitron.ttf", 20); // To make the text show pretty.
+    font.load("Fonts/Komigo.ttf", 33); // To make the text show pretty.
 
 }
 
@@ -41,7 +41,7 @@ void Button::draw() {
         ofSetColor(255);
         // Calculate the center position for the text
         float textX = xPos + (width - font.stringWidth(textToDisplay)) / 2;
-        float textY = yPos + (height + font.stringHeight(textToDisplay)) / 2;
+        float textY = yPos + ((height + font.stringHeight(textToDisplay)) / 2)-10;
 
         font.drawString(textToDisplay, textX, textY);
 
