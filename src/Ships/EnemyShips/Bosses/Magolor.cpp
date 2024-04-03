@@ -1,7 +1,7 @@
 #include "Magolor.h"
 
 Magolor::Magolor(int xpos, int ypos, string name) : Boss(xpos, ypos,0.5, 950, name) {
-    enemyShipSprite.load("CompressedImages/Magolor.png");
+    enemyShipSprite.load("ShipModels/Magolor.png");
     enemyHitBox = new HitBox(pos.x, pos.y, enemyShipSprite.getWidth() * 0.6, enemyShipSprite.getHeight() * 0.50);
     
     shootingPoint = ofPoint(pos.x, pos.y);
