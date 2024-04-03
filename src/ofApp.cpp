@@ -46,7 +46,7 @@ void ofApp::setup(){
     SoundManager::setVolume("shipDestroyed", 0.7);
     ofSetLogLevel(OF_LOG_VERBOSE);
 
-    Projectiles::setup(); // To load the projectiles images only once to avoid lag
+    Projectiles::setup(); // pre-load projectile images to avoid lag when shooting
 }
 
 //--------------------------------------------------------------

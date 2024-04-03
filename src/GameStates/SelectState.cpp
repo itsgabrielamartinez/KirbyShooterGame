@@ -19,13 +19,13 @@ void CharSelect::update() {
 
     // Changes the character per button press
     if(buttons[0]->wasPressed()){
-        count++;
-        if(count == 4){ 
+        count++; // changes the selection
+        if(count == 4){  // reset selection after 3
             count = 0; 
         }
         if(count == 0){
-            ofApp::SelectedPlayerSprite = 0; 
-            ship.load("ShipModels/KirbyShip.png");
+            ofApp::SelectedPlayerSprite = 0; // this is what is used to change the player sprite
+            ship.load("ShipModels/KirbyShip.png"); 
         }
         else if(count == 1){
             ofApp::SelectedPlayerSprite = 1; 
@@ -64,7 +64,7 @@ void CharSelect::draw(){
     for(Button* button : buttons){
         button->draw();
     }
-
+    // displays selected ship sprite
     ship.draw((ofGetWidth() - ship.getWidth()) / 2 + 5, ofGetHeight() / 2 - 140, ship.getWidth()*1.20, ship.getHeight()*1.20);
 
     }

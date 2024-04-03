@@ -39,7 +39,8 @@ void Player::draw() {
             if (ForceShieldOn){
                 this->forceShield.draw(-40, -40, 84, 84);
             }
-            // handles drawing the appropiate player sprite
+
+            // temporarily disables the player sprite for the ability sprite
             if(this->usingAbility){
                 this->abilitySprite.draw(-60, -60, 120, 120);
             } else { 
@@ -97,7 +98,8 @@ void Player::update() {
         }
     }
 
-    if(this->ability < 100){ //
+    // Slowly fills ability bar over time
+    if(this->ability < 100){
         this->ability = this->ability + 0.03;
     } 
 }
@@ -105,7 +107,6 @@ void Player::update() {
 void Player::shoot() { 
     // Calculate the current time
     float currentTime = ofGetElapsedTimef();
-
 
     // Check if enough time has passed since the last shot
         if (currentTime - lastShotTime >= shotCooldown) {
@@ -201,11 +202,10 @@ void Player::movement(char keyPressed) {
 }
 
 void Player::BossDefeat(){
-    this->shipSprite.load("ShipModels/KirbyShipUp.png");
     this->bombImage.load("CompressedImages/Bomb-min.png");
     hasBomb = true;
-    this->damage = 25;
-    this->upgraded = 2;
+    this->damage = 25; // increases player damage
+    this->upgraded = 2; // changes player profile to upgraded
     SoundManager::playSong("Upgrade", false);
 }
 
@@ -214,14 +214,13 @@ void Player::DeployBomb(){
         SoundManager::playSong("Boom", false);
         this->bombedEnemy = true; //kills enemies
         this->bombedBoss = true; //damages boss
-        this->hasBomb = false;   
+        this->hasBomb = false;   // player no longer has a bomb
     }
 }
 
 void Player::UseAbility(){
         usingAbility = true;
         SoundManager::playSong("KirbyAbility", false);
-        
 
         // Kirby in the middle (Not Recommended Since it kills you when last boss spawns)
         /* pos.x = ofGetWindowWidth()/2;
