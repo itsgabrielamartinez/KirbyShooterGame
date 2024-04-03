@@ -3,7 +3,7 @@
 
 MetaKnight::MetaKnight(int xpos, int ypos, string name) : Boss(xpos, ypos, 0.5, 500, name) {
     enemyShipSprite.load("ShipModels/MetaKnight.png");
-    enemyHitBox = new HitBox(pos.x - 10, pos.y, enemyShipSprite.getWidth() * 0.60, enemyShipSprite.getHeight() * 0.5);
+    enemyHitBox = new HitBox(pos.x, pos.y, enemyShipSprite.getWidth() * 0.90, enemyShipSprite.getHeight() * 0.80);
 
 
     shootingPoint = ofPoint(enemyShipSprite.getWidth() / 2, enemyShipSprite.getHeight() );
@@ -50,7 +50,7 @@ void MetaKnight::update(const ofPoint& playerPos) {
         moveLeft = true;
     }
 
-    this->enemyHitBox->box.setPosition(pos.x, pos.y);
+    this->enemyHitBox->box.setPosition(pos.x, pos.y + 40);
 
     if(enemyBullets.size() > 0) {
         // Update bullets
@@ -67,7 +67,7 @@ void MetaKnight::draw() {
     ofPushMatrix();
     ofTranslate(pos.x, pos.y);
     // ofRotateDeg(shipOrientation);   
-    enemyShipSprite.draw(-32, -32, 200, 150);
+    enemyShipSprite.draw(-20, 30, 230, 180);
     ofPopMatrix();
     
     if(showHitboxes){
@@ -100,7 +100,7 @@ void MetaKnight::shoot() {
         float angle = (angleToLeft * (180.0 / PI)) + angleStep * i; // Calculate each bullet's angle within the spread
 
         // Bullet creation code remains the same
-        Projectiles bullet(ofPoint(shootingPoint.x, shootingPoint.y), angle, 0);
+        Projectiles bullet(ofPoint(shootingPoint.x, shootingPoint.y+40), angle, 0);
         bullet.setColors(ofColor::red, ofColor::orange); // Set desired colors
         enemyBullets.push_back(bullet);
         SoundManager::setVolume("bulletSound", 0.7);
