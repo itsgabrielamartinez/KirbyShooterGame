@@ -239,6 +239,12 @@ void Player::setSprite(int theSprite) {
     else if(theSprite == 1){
         this->shipSprite.load("ShipModels/KirbyLink.png");
     }
+    else if(theSprite == 2){
+        this->shipSprite.load("ShipModels/KirbyCrown.png");
+    }
+    else if(theSprite == 3){
+        this->shipSprite.load("ShipModels/KirbyYellow.png");
+    }
     
     // Upgraded
     if(this->upgraded == 2){
@@ -247,6 +253,12 @@ void Player::setSprite(int theSprite) {
         }
         else if(theSprite == 1){
             this->shipSprite.load("ShipModels/KirbyLinkUpgraded.png");
+        }
+        else if(theSprite == 2){
+        this->shipSprite.load("ShipModels/KirbyCrownUp.png");
+        }
+        else if(theSprite == 3){
+            this->shipSprite.load("ShipModels/KirbyYellowUp.png");
         }
     }
 }

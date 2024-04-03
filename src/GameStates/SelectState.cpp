@@ -13,23 +13,33 @@ CharSelect::CharSelect(){
     buttons.push_back(ChangeButton);
     buttons.push_back(BackButton);
     ship.load("ShipModels/KirbyShip.png"); // default
-
-    SoundManager::playSong("Choose", false);
 }
 
 void CharSelect::update() {
 
     // Changes the character per button press
     if(buttons[0]->wasPressed()){
-        if(ofApp::SelectedPlayerSprite == 0){
-            ofApp::SelectedPlayerSprite = 1; 
-            ship.load("ShipModels/KirbyLink.png");
-            
-        } else if(ofApp::SelectedPlayerSprite == 1){
+        count++;
+        if(count == 4){ 
+            count = 0; 
+        }
+        if(count == 0){
             ofApp::SelectedPlayerSprite = 0; 
             ship.load("ShipModels/KirbyShip.png");
-
         }
+        else if(count == 1){
+            ofApp::SelectedPlayerSprite = 1; 
+            ship.load("ShipModels/KirbyLink.png");
+        }
+        else if(count == 2){
+            ofApp::SelectedPlayerSprite = 2; 
+            ship.load("ShipModels/KirbyCrown.png");
+        }
+        else if(count == 3){
+            ofApp::SelectedPlayerSprite = 3; 
+            ship.load("ShipModels/KirbyYellow.png");
+        }
+
     }
     if(buttons[1]->wasPressed()){
         SoundManager::playSong("intro", false);

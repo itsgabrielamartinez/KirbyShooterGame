@@ -19,6 +19,7 @@ void IntroState::update() {
     }
     if(buttons[1]->wasPressed()){           // This is the "Select Character" button
         SoundManager::stopSong("intro");
+        SoundManager::playSong("Choose", false);
         this->setNextState("SelectionState");
         this->setFinished(true);
     }
