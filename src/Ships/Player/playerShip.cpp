@@ -1,4 +1,5 @@
 #include "playerShip.h"
+#include "ofApp.h"
 
 //Parametrized Constructor for the playerShip
 Player::Player(int Xposition, int Yposition){
@@ -8,14 +9,13 @@ Player::Player(int Xposition, int Yposition){
     shield = 0;
     ability = 100;
     velocity.set(0, 0);
-    this->shipSprite.load("ShipModels/KirbyShip.png");
     this->forceShield.load("CompressedImages/ForceShield.png");
     this->abilitySprite.load("ShipModels/KirbyAbility.png"); // for when the player uses ability
 
     this->shipOrientation = 0;
     accelerationAmount = 5.0; // Adjust the value as needed
     score = 0;
-    hitBox =  HitBox(pos, shipSprite.getWidth() * 0.25, shipSprite.getHeight() * 0.15);
+    hitBox =  HitBox(pos+ 10, 190 * 0.25, 200 * 0.25);
     damage = 10;
     upgraded = 1; // if 1 regular ship, if 2 upgraded player
     lastShotTime = 0;
@@ -57,6 +57,8 @@ void Player::draw() {
 }   
 
 void Player::update() {
+    setSprite(ofApp::SelectedPlayerSprite);
+
     processPressedKeys();  //  the pressed keys and calculate orientation change
 
     velocity.limit(maxSpeed); // Limit the velocity to the maximum speed. Limit es ya una funcion de open frameworks
@@ -225,4 +227,26 @@ void Player::UseAbility(){
         // Kirby in the middle (Not Recommended Since it kills you when last boss spawns)
         /* pos.x = ofGetWindowWidth()/2;
         pos.y = ofGetWindowHeight()/2;*/
+}
+
+// Logic to change the ship sprite accordingly
+void Player::setSprite(int theSprite) {
+    
+    // Not Upgraded
+    if(theSprite == 0){
+        this->shipSprite.load("ShipModels/KirbyShip.png");
+    }
+    else if(theSprite == 1){
+        this->shipSprite.load("ShipModels/KirbyLink.png");
+    }
+    
+    // Upgraded
+    if(this->upgraded == 2){
+        if(theSprite == 0){
+            this->shipSprite.load("ShipModels/KirbyShipUp.png");
+        }
+        else if(theSprite == 1){
+            this->shipSprite.load("ShipModels/KirbyLinkUpgraded.png");
+        }
+    }
 }

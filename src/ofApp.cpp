@@ -1,10 +1,12 @@
 #include "ofApp.h"
 
-
+// Global Variable for Sprites
+int ofApp::SelectedPlayerSprite = 0;
 //--------------------------------------------------------------
-
 void ofApp::setup(){
     ofSetFrameRate(60); // Set frame rate for a smoother experience
+
+
     // ofSetEscapeQuitsApp(false);// Set 'ESC' key to not quit the app
 
     /*
@@ -25,10 +27,12 @@ void ofApp::setup(){
     SoundManager::loadSong("KirbyAbility", "Sounds/KirbyInhale.mp3"); // sound Kirby makes when using ability
     SoundManager::loadSong("KirbyShoot", "Sounds/KirbyAbility.mp3"); // sound Kirby makes when finishing ability
     SoundManager::loadSong("KirbyDie", "Sounds/KirbyLoss.mp3");
+    SoundManager::loadSong("Choose", "Sounds/ChooseYourFighter.mp3");
 //States
     intro = new IntroState();
     battle = new ShipBattle();
     gameOver = new GameOverState();
+    selectCharacter = new CharSelect(); // character selection state
     
     battle->displayBossWarning = false; // Setting the boss warning to false at the start to avoid a visual bug.
     
@@ -69,6 +73,10 @@ void ofApp::update(){
 
         else if(currentState->getNextState() == "GameOverState") {
             currentState = gameOver;
+        }
+        // New Character Selection State
+        else if(currentState->getNextState() == "SelectionState"){
+            currentState = selectCharacter;
         }
         currentState->reset();
     }

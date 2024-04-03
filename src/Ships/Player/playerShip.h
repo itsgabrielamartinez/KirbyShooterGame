@@ -97,4 +97,6 @@ class Player{
 
     // For Ability deployment
         void UseAbility();
+
+        void setSprite(int theSprite); // so we can change the sprite
 };

@@ -4,8 +4,8 @@ IntroState::IntroState(){
     titleImage.load("Menu_Images/KirbyMenu.jpg");
     font.load("Fonts/Komigo.ttf", 90);
 
-    Button* PlayButton = new Button(ofGetWidth()/2 - 100, ofGetHeight()/2, 200, 50, "", "Play");
-    Button* PlayButton2 = new Button(ofGetWidth()/2 - 100, ofGetHeight()/2 + 100, 200, 50, "", "Hey There!");
+    Button* PlayButton = new Button(ofGetWidth()/2 - 100, ofGetHeight()/2, 250, 50, "", "Play");
+    Button* PlayButton2 = new Button(ofGetWidth()/2 - 100, ofGetHeight()/2 + 100, 250, 50, "", "Pick a Kirby");
 
     buttons.push_back(PlayButton);
     buttons.push_back(PlayButton2); 
@@ -15,6 +15,11 @@ void IntroState::update() {
     if(buttons[0]->wasPressed()){           // This is the "Play" button
         SoundManager::stopSong("intro");
         this->setNextState("BattleState");
+        this->setFinished(true);
+    }
+    if(buttons[1]->wasPressed()){           // This is the "Select Character" button
+        SoundManager::stopSong("intro");
+        this->setNextState("SelectionState");
         this->setFinished(true);
     }
 

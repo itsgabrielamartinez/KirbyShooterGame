@@ -6,10 +6,12 @@
 #include "ShipBattle.h"
 #include "introState.h"
 #include "GameOverState.h"
+#include "SelectState.h"
 #include <string>
 #include <cstdlib> 
 
 using namespace std;
+
 
 class ofApp : public ofBaseApp{
 	public:
@@ -28,6 +30,7 @@ class ofApp : public ofBaseApp{
 		void windowResized(int w, int h);
 		void dragEvent(ofDragInfo dragInfo);
 		void gotMessage(ofMessage msg);
+		static int SelectedPlayerSprite; // global sprite variable
 
 //-----Section for the states-----	
 	//States:
@@ -35,6 +38,6 @@ class ofApp : public ofBaseApp{
 		IntroState *intro;
 		ShipBattle *battle;
 		GameOverState *gameOver;
+		CharSelect *selectCharacter; // character selection state
 
-		
 };
