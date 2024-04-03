@@ -186,7 +186,16 @@ void ShipBattle::healthBar(int currHealth, int maxHealth) {
     ofNoFill();
     ofDrawRectangle(10, 40, maxHealth *2, 20);
     ofFill();
-    ofSetColor(ofColor::green);
+
+    if(currHealth > 80){
+        ofSetColor(ofColor::green);
+    } else if (currHealth < 80 && currHealth > 50){
+        ofSetColor(ofColor::yellow);
+    } else if (currHealth < 50 && currHealth > 25){
+        ofSetColor(ofColor::orange);
+    } else {
+        ofSetColor(ofColor::red);
+    }
     ofDrawRectangle(10, 40, currHealth *2, 20);
     ofSetColor(ofColor::white);
 }
