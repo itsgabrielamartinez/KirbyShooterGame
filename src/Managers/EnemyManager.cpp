@@ -72,12 +72,12 @@ void EnemyManager::manageCollisions(Player* player) {
                     SoundManager::playSong("shipDestroyed", false);
                 }
         }
-        // Ability handlers
+        // Ability handler
         if (player->usingAbility){
             enemy->setSpeed(10); // enemies are attracted to the player faster
             if(enemy->getHitBox()->box.inside(player->pos.x, player->pos.y)){
                 enemy->takeDamage(100); // enemies instantly die when in our hitbox area
-                player->health = min(player->health + 3.0, 100.0); // Reward the player by healing them
+                player->health = min(player->health + 5.0, 100.0); // Reward the player by healing them
                 // Dead enemy handler
                 if (enemy->isDead()) { 
                     SoundManager::playSong("shipDestroyed", false);
@@ -120,7 +120,7 @@ void EnemyManager::manageCollisions(Player* player) {
     // Handle collisions between enemy bullets and the player
     for (auto& enemy : enemyList) {
         for (auto& bullet : enemy->getBullets()) {
-            if (!bullet.bulletIsOutOfBounds() && player->hitBox.isHit(bullet)) {
+            if (!bullet.bulletIsOutOfBounds() && player->hitBox.isHit(bullet) && !player->usingAbility) {
                 if (player->ForceShieldOn == false){ //if player does not have shield
                     player->health = max(player->health - 10.0, 0.0);       // Player takes damage 
                 }

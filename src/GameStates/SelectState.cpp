@@ -42,6 +42,7 @@ void CharSelect::update() {
 
     }
     if(buttons[1]->wasPressed()){
+        SoundManager::stopSong("ChooseMenu");
         SoundManager::playSong("intro", false);
         this->setNextState("IntroState");    //Button for returning to main menu
         this->setFinished(true);

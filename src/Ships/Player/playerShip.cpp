@@ -113,8 +113,6 @@ void Player::shoot() {
                 p.setColors(ofColor::azure, ofColor::blueViolet);
                 this->bullets.push_back(p);
 
-
-            // SoundManager::playSong("bulletSound", false);
             SoundManager::playSong("Beam", false);
 
             // Update the last shot time to the current time
@@ -208,10 +206,12 @@ void Player::BossDefeat(){
     hasBomb = true;
     this->damage = 25;
     this->upgraded = 2;
+    SoundManager::playSong("Upgrade", false);
 }
 
 void Player::DeployBomb(){
      if (this->hasBomb){
+        SoundManager::playSong("Boom", false);
         this->bombedEnemy = true; //kills enemies
         this->bombedBoss = true; //damages boss
         this->hasBomb = false;   
@@ -220,7 +220,6 @@ void Player::DeployBomb(){
 
 void Player::UseAbility(){
         usingAbility = true;
-        SoundManager::setVolume("KirbyAbility", 200);
         SoundManager::playSong("KirbyAbility", false);
         
 

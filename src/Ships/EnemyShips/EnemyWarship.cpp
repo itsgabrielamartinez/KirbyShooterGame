@@ -48,7 +48,6 @@ void EnemyWarship::shoot() {
     p2.setColors(ofColor::red, ofColor::orange);
     enemyBullets.push_back(p);
     enemyBullets.push_back(p2);
-     SoundManager::setVolume("bulletSound", 0.7);
     SoundManager::playSong("bulletSound", false);
         
 }

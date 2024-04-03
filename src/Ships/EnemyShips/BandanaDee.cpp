@@ -45,6 +45,5 @@ void BandanaDee::shoot() {
     Projectiles p = Projectiles(pos, shipOrientation + 90, 4);
     p.setColors(ofColor::red, ofColor::orange);
     enemyBullets.push_back(p);
-     SoundManager::setVolume("bulletSound", 0.7);
     SoundManager::playSong("bulletSound", false);
 }

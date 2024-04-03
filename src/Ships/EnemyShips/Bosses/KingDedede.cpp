@@ -100,6 +100,5 @@ void Dedede::shoot() {
         shootAngleOffset -= 360.0;
     }
     
-    SoundManager::setVolume("bulletSound", 0.7);
     SoundManager::playSong("bulletSound", false);
 }

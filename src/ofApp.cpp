@@ -27,7 +27,9 @@ void ofApp::setup(){
     SoundManager::loadSong("KirbyAbility", "Sounds/KirbyInhale.mp3"); // sound Kirby makes when using ability
     SoundManager::loadSong("KirbyShoot", "Sounds/KirbyAbility.mp3"); // sound Kirby makes when finishing ability
     SoundManager::loadSong("KirbyDie", "Sounds/KirbyLoss.mp3");
-    SoundManager::loadSong("Choose", "Sounds/ChooseYourFighter.mp3");
+    SoundManager::loadSong("ChooseMenu", "Sounds/CharMenu.mp3");
+    SoundManager::loadSong("Boom", "Sounds/BombSound.wav");
+    SoundManager::loadSong("Upgrade", "Sounds/playerUp.wav");
 //States
     intro = new IntroState();
     battle = new ShipBattle();
@@ -41,7 +43,6 @@ void ofApp::setup(){
 
     //Volumes
     SoundManager::setVolume("intro", 0.5);
-    SoundManager::setVolume("bulletsound", 0.7);
     SoundManager::setVolume("shipDestroyed", 0.7);
     ofSetLogLevel(OF_LOG_VERBOSE);
 
@@ -57,7 +58,7 @@ void ofApp::update(){
     if(currentState->hasFinished()){
         if(currentState->getNextState() == "IntroState") {
             SoundManager::playSong("intro", true);
-            SoundManager::setVolume("intro", 0.5);
+            SoundManager::setVolume("intro", 0.7);
             EnemyManager::cleanUp(); //elimina los enemies para que no aparezcan cuando el jugador respawns
             battle= new ShipBattle(); //creates a new player each time it enters the battle
             currentState = intro;    

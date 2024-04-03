@@ -27,7 +27,7 @@ Projectiles::Projectiles(ofPoint p, float angle, int dmg, int  ShooterIs) {
     markedForDeletion = false;
     num = ShooterIs; // to access ShooterIs into draw & update
 }
-// this is to load the images only once
+// this is to pre-load the images only once
 void Projectiles::setup() {
     PlayerBullet.load("Other/Star.png");
     MetaBullet.load("Other/MetaKnightBullet.png");

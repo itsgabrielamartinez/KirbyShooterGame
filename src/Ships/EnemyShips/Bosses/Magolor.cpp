@@ -74,6 +74,5 @@ void Magolor::shoot() {
     if(shootAngleOffset >= 360.0) {
         shootAngleOffset -= 360.0;
     }
-    SoundManager::setVolume("bulletSound", 0.7);
     SoundManager::playSong("bulletSound", false);
 }
