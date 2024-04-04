@@ -28,4 +28,9 @@ If a partner has no commits in the repositories, they'll will receive a 0.
 If you have any notes to add for your TA about the project specs or creative additions, you may do so in this section of the README:
 
 + New ability! Use 'R' when the ability bar is full and Kirby will spin around consuming everything around him and spit it out as star bullets. The player is not allowed to move or shoot during this phase. Beware! The player can still take bullet damage from enemies, but they will earn health per consumed enemy.
+
 + New character selection menu! Select the "Pick a Kirby" button to go into the new selection menu and change the look of your kirby.
+
++ All sprites, fonts, audios, songs and images changed to a Kirby theme.
+
++ Health bar changes color depending on the player's health.
